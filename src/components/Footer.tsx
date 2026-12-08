@@ -24,8 +24,8 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1.1fr_1.5fr]">
           <div>
             <Image src="/logo.png" alt="Linkglob" width={303} height={128} className="h-11 w-auto" />
-            <p className="mt-4 max-w-64 text-sm">
-              USA-based premium-quality VoIP service provider for carriers, resellers and businesses.
+            <p className="mt-4 max-w-72 text-sm leading-relaxed text-pretty">
+              Premium voice routes and VoIP solutions for carriers, resellers and businesses worldwide.
             </p>
             <div className="mt-5 flex gap-2">
               <a href={tel(contact.phone)} aria-label={`Call ${contact.phone}`} className="tile flex size-9 items-center justify-center text-brand-600 hover:text-brand-700">

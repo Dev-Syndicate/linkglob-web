@@ -12,6 +12,22 @@ body {
   @apply bg-page text-body font-sans;
 }
 
+/* Scrollbar: slim rounded brand handle on a light track.
+ * Chrome/Edge/Safari use the ::-webkit-scrollbar rules; Firefox gets the standard properties
+ * (only applied there, because Chrome ignores the webkit rules once scrollbar-color is set). */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--color-page); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand-300), var(--color-brand-500));
+  border: 3px solid var(--color-page);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-600); }
+::-webkit-scrollbar-button { display: none; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-brand-500) var(--color-page); }
+}
+
 /* Soft white card with a brand-tinted glow in the corner */
 @utility card {
   border-radius: 1.5rem;
