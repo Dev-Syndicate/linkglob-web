@@ -14,11 +14,11 @@ export function ContactForm({ to }: { to: string }) {
     setSent(true);
   }
 
-  const input = "mt-1 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100";
+  const input = "mt-1 w-full rounded-lg border border-brand-100 bg-surface px-4 py-2.5 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100";
 
   return (
-    <form onSubmit={onSubmit} onReset={() => setSent(false)} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-8">
-      <h2 className="text-2xl font-bold text-ink">Contact form</h2>
+    <form onSubmit={onSubmit} onReset={() => setSent(false)} className="card space-y-5 p-8">
+      <h2 className="text-2xl font-semibold tracking-tight text-ink">Contact form</h2>
       <label className="block text-sm font-medium text-ink">
         Name
         <input name="name" required minLength={2} autoComplete="name" className={input} />
@@ -36,8 +36,8 @@ export function ContactForm({ to }: { to: string }) {
         <textarea name="message" required minLength={10} rows={5} className={input} />
       </label>
       <div className="flex gap-3">
-        <button type="submit" className="rounded-full bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700">Submit</button>
-        <button type="reset" className="rounded-full border border-slate-300 px-6 py-3 font-medium hover:bg-slate-50">Reset</button>
+        <button type="submit" className="rounded-full bg-brand-600 px-6 py-3 font-medium text-on-brand shadow-lg shadow-brand-600/25 hover:bg-brand-700">Submit</button>
+        <button type="reset" className="rounded-full border border-brand-200 bg-surface px-6 py-3 font-medium text-ink hover:bg-brand-50">Reset</button>
       </div>
       {sent && (
         <p role="status" className="rounded-lg bg-brand-50 p-4 text-sm text-brand-700">

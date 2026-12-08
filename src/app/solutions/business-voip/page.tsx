@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="Solutions"
+        icon="phoneForward"
         title="Corporate Business VoIP Solutions for Your Company"
         intro="Business VoIP that is simple to set up and goes live instantly."
       />
@@ -30,7 +30,7 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
-      <Section title="You can count on us to" muted>
+      <Section title="You can count on us to">
         <FeatureList
           items={[
             "Never drop your calls",

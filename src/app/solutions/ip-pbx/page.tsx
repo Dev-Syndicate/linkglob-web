@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="Solutions"
+        icon="server"
         title="Unified Solution – IP-PBX"
         intro="Link Glob is the home of unified communications and collaboration."
       />
@@ -29,7 +29,7 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
-      <Section title="Why an IP-PBX" muted>
+      <Section title="Why an IP-PBX">
         <Prose>
           <p>
             An IP-PBX is a private branch exchange (a telephone switching system within an enterprise) that switches calls

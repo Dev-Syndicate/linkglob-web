@@ -1,0 +1,40 @@
+/*
+ * THEME: the single source of truth for every color on the site.
+ * Change a value here and every page updates. Components must only use these tokens
+ * (bg-brand-600, text-ink, border-line, bg-surface ...), never raw hex or Tailwind's default palette.
+ */
+@theme {
+  /* Brand: blues sampled from the logo globe (cyan #30c0f0 → blue #1878c0 → navy #183060) */
+  --color-brand-50: #eef8fe;
+  --color-brand-100: #d8effc;
+  --color-brand-200: #b0def8;
+  --color-brand-300: #6cc6f2;
+  --color-brand-500: #1e94d6;
+  --color-brand-600: #1570b5; /* primary: buttons, links, icons */
+  --color-brand-700: #18407e; /* primary hover */
+
+  /* Text */
+  --color-ink: #10131a; /* headings, strong text (logo wordmark black) */
+  --color-body: #4b5563; /* paragraphs */
+  --color-muted: #8591a0; /* labels, secondary text */
+  --color-on-brand: #ffffff; /* text on brand-colored backgrounds */
+
+  /* Surfaces & lines */
+  --color-page: #f7fbfe; /* page background */
+  --color-surface: #ffffff; /* cards, tiles, inputs */
+  --color-line: #dcecf8; /* soft brand-tinted borders */
+  --color-line-strong: #c9d8e4; /* input / control borders */
+  --color-neutral-soft: #eef2f6; /* neutral chips */
+
+  /* Gradient glows (cards, hero) */
+  --color-glow: #cfeafb;
+  --color-glow-soft: #e6f5fe;
+  --color-card-end: #f5fafe;
+
+  /* Status */
+  --color-success: #047857;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #d97706;
+  --color-info: #0369a1;
+  --color-info-soft: #f0f9ff;
+}

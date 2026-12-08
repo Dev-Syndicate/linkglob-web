@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
+        icon="store"
         title="Reseller Programme"
         intro="Join the Link Glob reseller programme and take control of your VoIP business."
       />
@@ -26,7 +26,7 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
-      <Section title="What you get" muted>
+      <Section title="What you get">
         <FeatureList
           items={[
             "A simple, intuitive online application",

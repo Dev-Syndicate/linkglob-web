@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="About Us"
+        icon="building"
         title="The carrier you've been looking for"
         intro="Link Glob offers unmatched expertise in IP and TDM interconnect for high-quality worldwide voice service."
       />

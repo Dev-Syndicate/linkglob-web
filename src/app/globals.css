@@ -1,16 +1,39 @@
 @import "tailwindcss";
+@import "./theme.css";
+
+/* All colors come from theme.css; nothing below hardcodes a color. */
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-brand-50: #eef5ff;
-  --color-brand-100: #d9e8ff;
-  --color-brand-500: #2f6fed;
-  --color-brand-600: #1f57d0;
-  --color-brand-700: #1a46a8;
-  --color-ink: #0b1630;
 }
 
 body {
-  @apply bg-white text-slate-700 font-sans;
+  @apply bg-page text-body font-sans;
+}
+
+/* Soft white card with a brand-tinted glow in the corner */
+@utility card {
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(120% 90% at 100% 100%, var(--color-glow-soft) 0%, transparent 55%),
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-card-end) 100%);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
+    0 24px 48px -28px color-mix(in srgb, var(--color-brand-600) 25%, transparent);
+}
+
+/* Small white surface used inside cards (rows, chips, mock UI, menus) */
+@utility tile {
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--color-brand-600) 25%, transparent);
+}
+
+/* Page-top brand-tinted gradient */
+@utility hero-glow {
+  background:
+    radial-gradient(60% 80% at 85% 0%, var(--color-glow) 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, var(--color-glow-soft) 0%, transparent 60%),
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-page) 100%);
 }

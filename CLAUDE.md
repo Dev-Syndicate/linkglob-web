@@ -23,6 +23,21 @@ The site has **only these 8 pages**. Do not add, remove or rename routes (no blo
 - Old `.html` URLs should 301-redirect to these routes (in `next.config.ts`).
 - Every page sets its own `metadata` title; the root layout adds the `%s | Linkglob` template.
 
+## Colors: single source of truth
+
+All colors live in [src/app/theme.css](src/app/theme.css). Changing a value there updates every page.
+
+- Use only theme tokens in components: `brand-50…700`, `ink`, `body`, `muted`, `on-brand`, `page`, `surface`, `line`, `line-strong`, `neutral-soft`, `glow`, `glow-soft`, `card-end`, `success(-soft)`, `warning`, `info(-soft)`.
+- Never write raw hex/rgb in components, and never use Tailwind's default palette (`slate-*`, `white`, `emerald-*` …).
+- Need a new color? Add a token to `theme.css` first, then use it.
+- Shared surfaces are the `card`, `tile` and `hero-glow` utilities in `globals.css`. They read their colors from the theme too.
+- Check with: `grep -rnE "#[0-9a-fA-F]{3,6}|rgb\(|-(white|black|slate|gray|zinc|stone|red|orange|amber|yellow|green|emerald|teal|sky|blue|indigo|violet|purple|pink|rose)\b" src --include=*.tsx` (should print nothing).
+
+## UI rules
+
+- **No pill badges / tag chips anywhere.** No small rounded-full labels with a tinted background (like "Welcome to Linkglob", "A-Z termination", "Services" eyebrows, "Premium"/"Live" status chips). Use a plain heading, an icon tile, or plain colored text instead. `rounded-full` is only for buttons, avatars/dots and the scrolled navbar.
+- No outlines/borders on `card` and `tile`; they separate by shadow and gradient only.
+
 ## Stack
 
 Next.js 16 (App Router, `src/` dir, Turbopack), React 19, TypeScript, Tailwind CSS 4, ESLint, npm.

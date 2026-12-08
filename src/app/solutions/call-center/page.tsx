@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="Solutions"
+        icon="headset"
         title="Call Center Solution"
         intro="Flexible, high-quality customer service with a focus on inbound and outbound technical support."
       />
@@ -30,7 +30,7 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
-      <Section title="What we handle" muted>
+      <Section title="What we handle">
         <FeatureList
           items={[
             "Inbound support",

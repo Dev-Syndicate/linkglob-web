@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
+        icon="globe"
         title="Wholesale VoIP Termination"
         intro="Looking for a consistent VoIP provider with high-quality service, aggressive rates, innovative services and flexibility? You've come to the right place at the right time."
       />
@@ -43,11 +43,11 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
-      <Section title="Getting started is fast and simple" muted>
+      <Section title="Getting started is fast and simple">
         <ol className="grid gap-6 sm:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s} className="rounded-2xl border border-slate-200 bg-white p-6">
-              <span className="flex size-10 items-center justify-center rounded-full bg-brand-600 font-bold text-white">{i + 1}</span>
+            <li key={s} className="card p-6">
+              <span className="flex size-10 items-center justify-center rounded-full bg-brand-600 font-semibold text-on-brand shadow-lg shadow-brand-600/25">{i + 1}</span>
               <p className="mt-4">{s}</p>
             </li>
           ))}
