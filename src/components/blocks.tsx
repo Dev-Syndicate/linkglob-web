@@ -86,79 +86,31 @@ export function FeatureList({ items }: { items: string[] }) {
   );
 }
 
-// CTA network art (viewBox 600×320): devices reach the tower over the air, the tower hands calls to the backbone.
-const ANTENNA = { x: 470, y: 80 };
-const links = [
-  { d: "M170 240 Q300 110 470 80", dur: 2.6, reverse: false }, // caller → tower
-  { d: "M290 70 Q380 30 470 80", dur: 2.2, reverse: true }, // tower → device
-  { d: "M470 80 Q550 120 565 210", dur: 2.4, reverse: false }, // tower → device
-  { d: "M470 250 Q530 290 600 282", dur: 1.8, reverse: false }, // tower → backbone
-];
-const nodes = [
-  { x: 170, y: 240 },
-  { x: 290, y: 70 },
-  { x: 565, y: 210 },
-];
-const bars = [10, 22, 34, 18, 28, 14, 24];
+/** Sine wave as repeated quadratic curves (half-period 100) so it can scroll seamlessly by 200. */
+const wave = (amp: number) =>
+  `M-400 0 Q-350 ${-amp} -300 0` + Array.from({ length: 14 }, (_, i) => ` T${-200 + i * 100} 0`).join("");
 
 export function ContactCta({ text }: { text: string }) {
   return (
     <section className="mx-auto max-w-6xl px-6 pb-20 pt-6">
       <div className="card p-3" data-no-reveal>
         <div className="brand-band relative overflow-hidden rounded-[1.1rem] px-8 py-12 text-on-brand sm:px-12 sm:py-16">
-          {/* Telecom network: tower broadcasting, calls travelling between devices, a live voice waveform */}
+          {/* Signal waves + broadcast rings: voice traffic on the move */}
           <svg aria-hidden viewBox="0 0 600 320" preserveAspectRatio="xMaxYMid slice" className="absolute inset-y-0 right-0 h-full w-full overflow-visible opacity-40 sm:w-3/5 sm:opacity-100">
             <defs>
-              <filter id="cta-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="b" />
-                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-              <filter id="cta-soft"><feGaussianBlur stdDeviation="30" /></filter>
+              <filter id="cta-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
+              <filter id="cta-glass" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2" /></filter>
             </defs>
-            <g className="fill-on-brand stroke-on-brand">
-              <circle cx={ANTENNA.x} cy={150} r={110} stroke="none" fillOpacity={0.12} filter="url(#cta-soft)" />
-
-              {/* links: faint dashed route + a bright pulse travelling along it */}
-              {links.map((l) => (
-                <g key={l.d} fill="none" strokeLinecap="round">
-                  <path d={l.d} strokeWidth={1.5} strokeOpacity={0.3} strokeDasharray="4 6" />
-                  <path
-                    d={l.d}
-                    pathLength={1}
-                    strokeWidth={3}
-                    strokeOpacity={0}
-                    filter="url(#cta-glow)"
-                    className="anim-link"
-                    style={{ animationDuration: `${l.dur}s`, animationDirection: l.reverse ? "reverse" : "normal" }}
-                  />
-                </g>
-              ))}
-
-              {/* cell tower */}
-              <g fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" strokeOpacity={0.9}>
-                <path d="M450 250 L466 104 M490 250 L474 104 M455 205 H485 M459 165 H481 M463 130 H477 M455 205 L481 165 L463 130 M485 205 L459 165 L477 130 M470 104 V86" />
-                <path d="M440 250 H500" strokeWidth={3} />
-              </g>
+            <g transform="translate(0 190) rotate(-30 300 0)" fill="none" strokeLinecap="round" className="stroke-on-brand">
+              <g className="anim-wave [animation-duration:9s]"><path d={wave(70)} strokeWidth={46} strokeOpacity={0.16} filter="url(#cta-soft)" /></g>
+              <g className="anim-wave [animation-duration:6s]"><path d={wave(50)} strokeWidth={14} strokeOpacity={0.35} filter="url(#cta-glass)" /></g>
+              <g className="anim-wave [animation-duration:4s]"><path d={wave(34)} strokeWidth={2.5} strokeOpacity={0.9} /></g>
+            </g>
+            <g className="fill-on-brand stroke-on-brand" fill="none">
               {[0, 1, 2].map((i) => (
-                <circle key={i} cx={ANTENNA.x} cy={ANTENNA.y} r={80} fill="none" strokeWidth={1.5} className="anim-signal" style={{ animationDelay: `${i * 0.8}s` }} />
+                <circle key={i} cx={510} cy={70} r={90} strokeWidth={2} fill="none" className="anim-signal" style={{ animationDelay: `${i * 0.8}s` }} />
               ))}
-              <circle cx={ANTENNA.x} cy={ANTENNA.y} r={6} stroke="none" filter="url(#cta-glow)" />
-
-              {/* devices */}
-              {nodes.map((n, i) => (
-                <g key={i}>
-                  <circle cx={n.x} cy={n.y} r={14} stroke="none" fillOpacity={0.18} />
-                  <circle cx={n.x} cy={n.y} r={12} fill="none" strokeWidth={1.5} className="anim-signal" style={{ animationDelay: `${i * 0.6}s` }} />
-                  <circle cx={n.x} cy={n.y} r={5} stroke="none" />
-                </g>
-              ))}
-
-              {/* voice waveform above the caller */}
-              <g stroke="none" fillOpacity={0.85}>
-                {bars.map((h, i) => (
-                  <rect key={i} x={150 + i * 6} y={222 - h} width={3.5} height={h} rx={1.75} className="anim-bar [transform-box:fill-box]" style={{ animationDuration: "1.4s", animationDelay: `${-i * 0.17}s` }} />
-                ))}
-              </g>
+              <circle cx={510} cy={70} r={7} stroke="none" />
             </g>
           </svg>
 

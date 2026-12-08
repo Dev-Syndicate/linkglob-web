@@ -87,8 +87,8 @@ body {
   /* live status dot */
   .anim-ping { animation: ping 1.8s ease-out infinite; }
 
-  /* CTA network: a call pulse travels each link (hidden when motion is off); broadcast rings expand and fade */
-  .anim-link { stroke-opacity: 1; stroke-dasharray: 0.12 0.88; animation: link-pulse 2.4s linear infinite; }
+  /* CTA signal waves scroll sideways; broadcast rings expand and fade */
+  .anim-wave { animation: wave-shift 6s linear infinite; }
   .anim-signal { transform-box: fill-box; transform-origin: center; animation: signal 2.4s ease-out infinite both; }
 
   /* highlight that moves from one target to the next */
@@ -201,7 +201,7 @@ body {
   from { scale: 1 0; }
   to { scale: 1 1; }
 }
-@keyframes link-pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wave-shift { to { translate: -200px 0; } }
 @keyframes signal {
   from { scale: 0.15; opacity: 0.9; }
   to { scale: 1.6; opacity: 0; }
