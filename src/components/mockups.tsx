@@ -13,7 +13,7 @@ export function RoutesMock() {
       {rows.map((r, i) => (
         <div key={r.dest} className="tile anim-row flex items-center gap-3 px-4 py-2.5 text-sm" style={{ animationDelay: `${i * 0.35}s` }}>
           <span className="rounded-md bg-neutral-soft px-1.5 py-0.5 text-[10px] font-semibold text-muted">A-Z</span>
-          <span className="flex-1 whitespace-nowrap font-mono text-ink">{r.dest} ••• ••••</span>
+          <span className="min-w-0 flex-1 truncate font-mono text-ink">{r.dest} ••• ••••</span>
           <span className={`text-xs font-medium ${r.tone}`}>{r.route}</span>
         </div>
       ))}
@@ -48,7 +48,7 @@ export function PortalMock() {
         {cdrs.map((c, i) => (
           <div key={c.dest} className="tile anim-row flex items-center gap-3 px-4 py-2.5 text-sm" style={{ animationDelay: `${i * 0.4}s` }}>
             <Icon name="phone" className="size-3.5 text-brand-600" />
-            <span className="flex-1 whitespace-nowrap font-mono text-ink">{c.dest}</span>
+            <span className="min-w-0 flex-1 truncate font-mono text-ink">{c.dest}</span>
             <span className="font-mono text-xs text-muted">{c.dur}</span>
             <span className={`w-16 text-right text-xs font-medium ${c.tone}`}>{c.route}</span>
           </div>
@@ -76,7 +76,7 @@ export function ForwardingMock() {
         </div>
       </div>
       <div className="flow-line w-6 shrink-0" />
-      <div className="flex-1 space-y-2">
+      <div className="min-w-0 flex-1 space-y-2">
         {targets.map((t, i) => (
           <div key={t.name} className="tile anim-pick flex items-center gap-3 px-3 py-2 text-sm" style={{ animationDelay: `${i * 2}s` }}>
             <span className="relative flex size-7 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-600">

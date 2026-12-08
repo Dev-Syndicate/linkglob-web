@@ -143,7 +143,7 @@ export default function Home() {
     <>
       {/* 1. Hero: what we do, for whom, and the primary action */}
       <section className="hero-glow">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-36 sm:pt-44 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-36 sm:pt-44 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
               Premium VoIP termination at <span className="text-gradient">wholesale rates.</span>
@@ -212,7 +212,7 @@ export default function Home() {
 
       {/* 4. Services */}
       <Section title="Everything you need to carry and manage calls" intro="Wholesale termination, reseller tools and business solutions from one provider.">
-        <div className="grid gap-6 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-6">
           {offers.map((o) => (
             <article key={o.href} className={`card flex flex-col gap-8 p-7 ${o.wide ? "lg:col-span-3" : "lg:col-span-2"}`}>
               <div>
