@@ -146,7 +146,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-36 sm:pt-44 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
-              Premium VoIP termination at wholesale rates.
+              Premium VoIP termination at <span className="text-gradient">wholesale rates.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg">
               Link Glob is a USA-based VoIP carrier. We combine aggressive pricing, high capacity and advanced quality to

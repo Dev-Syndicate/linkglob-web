@@ -6,10 +6,23 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sora);
 }
 
 body {
   @apply bg-page text-body font-sans;
+}
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+/* Blue gradient text for a highlighted word or phrase (light backgrounds only) */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-brand-500) 0%, var(--color-brand-600) 45%, var(--color-brand-700) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Scrollbar: slim rounded brand handle on a light track.
