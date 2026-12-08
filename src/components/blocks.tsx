@@ -4,7 +4,7 @@ import { contact, tel } from "@/lib/site";
 
 export function IconTile({ name }: { name: IconName }) {
   return (
-    <span className="tile flex size-10 shrink-0 items-center justify-center text-brand-600">
+    <span className="tile flex size-10 shrink-0 rounded-full! items-center justify-center text-brand-600">
       <Icon name={name} />
     </span>
   );
@@ -51,6 +51,7 @@ export function Section({
   children,
   id,
   brand,
+  art,
 }: {
   title?: string;
   intro?: string;
@@ -58,10 +59,13 @@ export function Section({
   id?: string;
   /** full-width band in the primary color, to break up the white */
   brand?: boolean;
+  /** decorative background layer (e.g. <SignalWaves>), drawn behind the content */
+  art?: React.ReactNode;
 }) {
   return (
-    <section id={id} className={`scroll-mt-24 ${brand ? "brand-band my-10 text-on-brand" : ""}`}>
-      <div className={`mx-auto max-w-6xl px-6 ${brand ? "py-20" : "py-14"}`}>
+    <section id={id} className={`scroll-mt-24 ${brand ? "brand-band my-10 text-on-brand" : ""} ${art ? "relative overflow-hidden" : ""}`}>
+      {art}
+      <div className={`relative mx-auto max-w-6xl px-6 ${brand ? "py-20" : "py-14"}`}>
         {title && <h2 className={`text-3xl font-semibold tracking-tight ${brand ? "text-on-brand" : "text-ink"}`}>{title}</h2>}
         {intro && <p className={`mt-3 max-w-2xl text-lg ${brand ? "text-on-brand/80" : ""}`}>{intro}</p>}
         {(title || intro) && <div className="mb-10" />}
@@ -86,9 +90,69 @@ export function FeatureList({ items }: { items: string[] }) {
   );
 }
 
-/** Sine wave as repeated quadratic curves (half-period 100) so it can scroll seamlessly by 200. */
-const wave = (amp: number) =>
-  `M-400 0 Q-350 ${-amp} -300 0` + Array.from({ length: 14 }, (_, i) => ` T${-200 + i * 100} 0`).join("");
+/** Sine wave as repeated quadratic curves (half-period 100) up to x = `to`, so it can scroll seamlessly by 200. */
+const wave = (amp: number, to: number) =>
+  `M-400 0 Q-350 ${-amp} -300 0` + Array.from({ length: (to + 200) / 100 + 1 }, (_, i) => ` T${-200 + i * 100} 0`).join("");
+
+/**
+ * Brand-band background art: frosted signal waves flowing sideways + broadcast rings.
+ * Geometry is in viewBox units; `id` keeps the blur filter ids unique per instance.
+ */
+export function SignalWaves({
+  id,
+  className,
+  width = 600,
+  height = 320,
+  y = 190,
+  tilt = -30,
+  rings = [510, 70],
+  preserve = "xMaxYMid slice",
+  minimal,
+}: {
+  id: string;
+  className: string;
+  width?: number;
+  height?: number;
+  /** baseline of the waves */
+  y?: number;
+  /** wave angle in degrees */
+  tilt?: number;
+  /** broadcast ring centre */
+  rings?: [number, number];
+  preserve?: string;
+  /** just two thin, faint lines drifting slowly: no blur ribbons, no rings */
+  minimal?: boolean;
+}) {
+  const to = width + 500;
+  if (minimal)
+    return (
+      <svg aria-hidden viewBox={`0 0 ${width} ${height}`} preserveAspectRatio={preserve} className={className}>
+        <g transform={`translate(0 ${y}) rotate(${tilt} ${width / 2} 0)`} fill="none" strokeLinecap="round" className="stroke-on-brand">
+          <g className="anim-wave [animation-duration:16s]"><path d={wave(40, to)} strokeWidth={1.5} strokeOpacity={0.25} /></g>
+          <g className="anim-wave [animation-duration:24s]" transform="translate(0 40)"><path d={wave(28, to)} strokeWidth={1.5} strokeOpacity={0.15} /></g>
+        </g>
+      </svg>
+    );
+  return (
+    <svg aria-hidden viewBox={`0 0 ${width} ${height}`} preserveAspectRatio={preserve} className={className}>
+      <defs>
+        <filter id={`${id}-soft`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
+        <filter id={`${id}-glass`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2" /></filter>
+      </defs>
+      <g transform={`translate(0 ${y}) rotate(${tilt} ${width / 2} 0)`} fill="none" strokeLinecap="round" className="stroke-on-brand">
+        <g className="anim-wave [animation-duration:9s]"><path d={wave(70, to)} strokeWidth={46} strokeOpacity={0.16} filter={`url(#${id}-soft)`} /></g>
+        <g className="anim-wave [animation-duration:6s]"><path d={wave(50, to)} strokeWidth={14} strokeOpacity={0.35} filter={`url(#${id}-glass)`} /></g>
+        <g className="anim-wave [animation-duration:4s]"><path d={wave(34, to)} strokeWidth={2.5} strokeOpacity={0.9} /></g>
+      </g>
+      <g className="fill-on-brand stroke-on-brand" fill="none">
+        {[0, 1, 2].map((i) => (
+          <circle key={i} cx={rings[0]} cy={rings[1]} r={90} strokeWidth={2} fill="none" className="anim-signal" style={{ animationDelay: `${i * 0.8}s` }} />
+        ))}
+        <circle cx={rings[0]} cy={rings[1]} r={7} stroke="none" />
+      </g>
+    </svg>
+  );
+}
 
 export function ContactCta({ text }: { text: string }) {
   return (
@@ -96,23 +160,7 @@ export function ContactCta({ text }: { text: string }) {
       <div className="card p-3" data-no-reveal>
         <div className="brand-band relative overflow-hidden rounded-[1.1rem] px-8 py-12 text-on-brand sm:px-12 sm:py-16">
           {/* Signal waves + broadcast rings: voice traffic on the move */}
-          <svg aria-hidden viewBox="0 0 600 320" preserveAspectRatio="xMaxYMid slice" className="absolute inset-y-0 right-0 h-full w-full overflow-visible opacity-40 sm:w-3/5 sm:opacity-100">
-            <defs>
-              <filter id="cta-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
-              <filter id="cta-glass" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2" /></filter>
-            </defs>
-            <g transform="translate(0 190) rotate(-30 300 0)" fill="none" strokeLinecap="round" className="stroke-on-brand">
-              <g className="anim-wave [animation-duration:9s]"><path d={wave(70)} strokeWidth={46} strokeOpacity={0.16} filter="url(#cta-soft)" /></g>
-              <g className="anim-wave [animation-duration:6s]"><path d={wave(50)} strokeWidth={14} strokeOpacity={0.35} filter="url(#cta-glass)" /></g>
-              <g className="anim-wave [animation-duration:4s]"><path d={wave(34)} strokeWidth={2.5} strokeOpacity={0.9} /></g>
-            </g>
-            <g className="fill-on-brand stroke-on-brand" fill="none">
-              {[0, 1, 2].map((i) => (
-                <circle key={i} cx={510} cy={70} r={90} strokeWidth={2} fill="none" className="anim-signal" style={{ animationDelay: `${i * 0.8}s` }} />
-              ))}
-              <circle cx={510} cy={70} r={7} stroke="none" />
-            </g>
-          </svg>
+          <SignalWaves id="cta" className="absolute inset-y-0 right-0 h-full w-full overflow-visible opacity-40 sm:w-3/5 sm:opacity-100" />
 
           <div className="relative max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{text}</h2>

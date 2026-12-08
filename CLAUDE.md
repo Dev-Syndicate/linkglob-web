@@ -37,7 +37,8 @@ All colors live in [src/app/theme.css](src/app/theme.css). Changing a value ther
 
 ## UI rules
 
-- **No pill badges / tag chips anywhere.** No small rounded-full labels with a tinted background (like "Welcome to Linkglob", "A-Z termination", "Services" eyebrows, "Premium"/"Live" status chips). Use a plain heading, an icon tile, or plain colored text instead. `rounded-full` is only for buttons, avatars/dots and the scrolled navbar.
+- **No pill badges / tag chips anywhere.** No small rounded-full labels with a tinted background (like "Welcome to Linkglob", "A-Z termination", "Services" eyebrows, "Premium"/"Live" status chips). Use a plain heading, an icon tile, or plain colored text instead. `rounded-full` is only for buttons, icon circles, avatars/dots, the floating navbar and its active-link highlight.
+- **Icons always sit in a circle.** Every icon container (`IconTile`, dropdown menu icons, footer icon buttons, step nodes, mockup icons) is `rounded-full`, never a rounded square, hexagon or other shape. Use `IconTile` where it fits; on a `tile` add `rounded-full!` so it beats the tile radius.
 - No outlines/borders on `card` and `tile`; they separate by shadow and gradient only.
 - For a primary-color section use `<Section brand>` (the `brand-band` utility). Cards inside it need `text-body` so their text doesn't inherit the white.
 - **Motion:** all animation lives in `globals.css` (`anim-*` classes, `flow-line`, and the CSS scroll-driven reveal on every `main .card`). Reuse those classes; keep motion CSS-only (no JS that edits server-rendered markup, it breaks hydration), and keep it inside `prefers-reduced-motion: no-preference`. Add `data-no-reveal` to a card that animates itself.

@@ -145,6 +145,14 @@ body {
 
   /* gentle float for hero visuals */
   .anim-float { animation: float 6s ease-in-out infinite; }
+
+  /* steps wave: a light pulse runs along the line (hidden when motion is off); rings pulse out of each icon */
+  .steps-run { stroke-opacity: 0.9; stroke-dasharray: 0.05 0.95; animation: run 5s linear infinite; }
+  .steps-ring { animation: node-ring 2.4s ease-out infinite; }
+
+  /* audience cards: icon ripple staggered across the grid (8 cards x 0.45s ≈ one 3.6s loop); icon wiggles on card hover */
+  .anim-ripple { animation: node-ring 3.6s ease-out infinite both; }
+  .group:hover .hover-wiggle { animation: wiggle 0.9s ease-in-out; }
 }
 
 @keyframes flow { to { background-position: 12px 0; } }
@@ -213,11 +221,23 @@ body {
       animation-timeline: view();
       animation-range: cover 15% cover 50%;
     }
+    /* Desktop wave: everything runs on the wave container's timeline (--steps), so the line
+       draws left to right and each icon pops / text rises as the line reaches it (--at). */
     .steps-wave {
       stroke-dasharray: 1;
       animation: draw linear both;
-      animation-timeline: view();
+      animation-timeline: --steps;
       animation-range: entry 0% entry 100%; /* fully drawn once the whole wave is on screen */
+    }
+    .steps-pop {
+      animation: node-pop ease-out both;
+      animation-timeline: --steps;
+      animation-range: entry calc(var(--at) - 10%) entry calc(var(--at) + 5%);
+    }
+    .steps-rise {
+      animation: rise ease-out both;
+      animation-timeline: --steps;
+      animation-range: entry var(--at) entry calc(var(--at) + 15%);
     }
     .steps-node {
       animation: node-on linear both;
@@ -236,6 +256,23 @@ body {
   to { scale: 1.6; opacity: 0; }
 }
 @keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.steps-scope { view-timeline-name: --steps; }
+@keyframes node-pop {
+  from { scale: 0.3; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
+@keyframes rise {
+  from { translate: 0 20px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes node-ring {
+  from { scale: 1; opacity: 0.7; }
+  to { scale: 1.8; opacity: 0; }
+}
+@keyframes run {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }

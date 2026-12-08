@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLink, CardLabel, ContactCta, IconTile, Section } from "@/components/blocks";
+import { ArrowLink, CardLabel, ContactCta, IconTile, Section, SignalWaves } from "@/components/blocks";
 import { StepsPath } from "@/components/StepsPath";
 import { Icon, type IconName } from "@/components/icons";
 import { CallVolumeMock, ForwardingMock, PbxMock, PortalMock, ResellerMock, RoutesMock } from "@/components/mockups";
@@ -15,15 +15,15 @@ const stats: { value: string; label: string; icon: IconName }[] = [
   { value: "Real-time", label: "CDRs and failed call logs in your portal", icon: "chart" },
 ];
 
-const audiences = [
-  "Carriers",
-  "VoIP service providers",
-  "Call centers",
-  "Call shops",
-  "Calling card & PC-to-phone providers",
-  "Resellers",
-  "Small businesses",
-  "Enterprises",
+const audiences: { name: string; icon: IconName; text: string }[] = [
+  { name: "Carriers", icon: "globe", text: "A-Z termination to extend your network's reach." },
+  { name: "VoIP service providers", icon: "route", text: "Stable upstream routes for your customers' calls." },
+  { name: "Call centers", icon: "headset", text: "High-capacity routes for heavy call volumes." },
+  { name: "Call shops", icon: "store", text: "Low rates on the destinations your customers dial." },
+  { name: "Calling card & PC-to-phone", icon: "wallet", text: "Prepaid-friendly routes to any destination." },
+  { name: "Resellers", icon: "users", text: "Sell VoIP under your own brand." },
+  { name: "Small businesses", icon: "phone", text: "Business-grade calling with no volume commitments." },
+  { name: "Enterprises", icon: "building", text: "Scalable voice and IP-PBX for large teams." },
 ];
 
 type Offer = { icon: IconName; label: string; title: string; text: string; href: string; visual: React.ReactNode; wide?: boolean };
@@ -176,7 +176,10 @@ export default function Home() {
       </section>
 
       {/* 2. Key facts */}
-      <Section brand>
+      <Section
+        brand
+        art={<SignalWaves id="facts" minimal width={1600} height={440} y={250} tilt={-5} preserve="xMidYMid slice" className="absolute inset-0 h-full w-full" />}
+      >
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.value} className="card flex flex-col p-6 text-body">
@@ -190,11 +193,18 @@ export default function Home() {
 
       {/* 3. Who it's for: lets visitors self-identify */}
       <Section title="Built for anyone who carries voice traffic" intro="From global carriers to growing businesses, we route calls for:">
-        <ul className="flex flex-wrap gap-3">
-          {audiences.map((a) => (
-            <li key={a} className="tile flex items-center gap-2 px-4 py-3 font-medium text-ink">
-              <Icon name="users" className="size-4 text-brand-600" />
-              {a}
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {audiences.map((a, i) => (
+            <li key={a.name} className="card group relative p-6 transition-[transform,box-shadow] duration-300 hover:[transform:translateY(-4px)] hover:shadow-xl hover:shadow-brand-600/15">
+              <span className="relative flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-on-brand">
+                {/* ripple rolls across the grid card by card, like a signal moving through a network */}
+                <span aria-hidden className="anim-ripple absolute inset-0 rounded-full border-2 border-brand-300 opacity-0" style={{ animationDelay: `${i * 0.45}s` }} />
+                <Icon name={a.icon} className="hover-wiggle size-5" />
+              </span>
+              <h3 className="mt-5 font-semibold text-ink">{a.name}</h3>
+              <p className="mt-1.5 text-sm">{a.text}</p>
+              {/* accent line draws along the bottom on hover */}
+              <span aria-hidden className="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-linear-to-r from-brand-600 to-brand-300 transition-transform duration-500 group-hover:scale-x-100 motion-reduce:transition-none" />
             </li>
           ))}
         </ul>

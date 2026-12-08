@@ -5,31 +5,35 @@ type Step = { title: string; text: string; icon: IconName };
 // Desktop wave geometry in px (the SVG stretches horizontally only, so y stays exact).
 // Nodes sit at the column centres (x = 200 / 600 / 1000 of 1200).
 const WAVE = "M0,180 C100,180 100,230 200,230 C400,230 400,80 600,80 C800,80 800,160 1000,160 C1100,160 1100,120 1200,120";
+// at = how far through the line-draw this step appears (drives the pop-in / rise timing)
 const layout = [
-  { node: 230, text: 40 }, // low point, text above
-  { node: 80, text: 150 }, // peak, text below
-  { node: 160, text: 230 }, // mid, text below
+  { node: 230, text: 40, at: "15%" }, // low point, text above
+  { node: 80, text: 150, at: "45%" }, // peak, text below
+  { node: 160, text: 230, at: "80%" }, // mid, text below
 ];
 
 export function StepsPath({ steps }: { steps: Step[] }) {
   return (
     <>
       {/* Desktop: wave with icon nodes */}
-      <div className="relative hidden h-[360px] lg:block">
+      <div className="steps-scope relative hidden h-[360px] lg:block">
         <svg aria-hidden viewBox="0 0 1200 300" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[300px] w-full overflow-visible">
           <path d={WAVE} fill="none" strokeWidth={3} className="stroke-on-brand/20" />
           <path d={WAVE} fill="none" strokeWidth={3} strokeLinecap="round" pathLength={1} className="steps-wave stroke-on-brand" />
+          {/* light pulse travelling the line; transparent unless motion is allowed */}
+          <path d={WAVE} fill="none" strokeWidth={7} strokeLinecap="round" strokeOpacity={0} pathLength={1} className="steps-run stroke-brand-100 blur-[2px]" />
         </svg>
         <ol className="relative grid h-full grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative">
+            <li key={s.title} className="relative" style={{ "--at": layout[i].at } as React.CSSProperties}>
               <span aria-hidden className="absolute left-1/2 -translate-x-1/2 drop-shadow-xl" style={{ top: layout[i].node - 30 }}>
-                <span className="flex size-15 items-center justify-center bg-surface text-brand-600 [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0_50%)]">
+                <span className="steps-pop relative flex size-15 items-center justify-center rounded-full bg-surface text-brand-600">
+                  <span className="steps-ring absolute inset-0 rounded-full border-2 border-on-brand" style={{ animationDelay: `${i * 0.8}s` }} />
                   <Icon name={s.icon} className="size-6" />
                 </span>
               </span>
-              <div className="absolute left-8 w-60" style={{ top: layout[i].text }}>
-                <span aria-hidden className="pointer-events-none absolute -top-8 left-full ml-2 text-9xl leading-none font-bold text-on-brand/10">{i + 1}</span>
+              <div className="steps-rise absolute left-8 w-60" style={{ top: layout[i].text }}>
+                <span aria-hidden className="anim-float pointer-events-none absolute -top-8 left-full ml-2 text-9xl leading-none font-bold text-on-brand/10" style={{ animationDelay: `${i * -2}s` }}>{i + 1}</span>
                 <h3 className="text-xl font-semibold text-on-brand">{s.title}</h3>
                 <p className="mt-2 text-on-brand/80">{s.text}</p>
               </div>

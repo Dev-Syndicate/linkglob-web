@@ -28,13 +28,13 @@ export function Footer() {
               Premium voice routes and VoIP solutions for carriers, resellers and businesses worldwide.
             </p>
             <div className="mt-5 flex gap-2">
-              <a href={tel(contact.phone)} aria-label={`Call ${contact.phone}`} className="tile flex size-9 items-center justify-center text-brand-600 hover:text-brand-700">
+              <a href={tel(contact.phone)} aria-label={`Call ${contact.phone}`} className="tile flex size-9 items-center justify-center rounded-full! text-brand-600 hover:text-brand-700">
                 <Icon name="phone" className="size-4" />
               </a>
-              <a href={`mailto:${sales}`} aria-label={`Email ${sales}`} className="tile flex size-9 items-center justify-center text-brand-600 hover:text-brand-700">
+              <a href={`mailto:${sales}`} aria-label={`Email ${sales}`} className="tile flex size-9 items-center justify-center rounded-full! text-brand-600 hover:text-brand-700">
                 <Icon name="mail" className="size-4" />
               </a>
-              <Link href="/contact" aria-label="Office address" className="tile flex size-9 items-center justify-center text-brand-600 hover:text-brand-700">
+              <Link href="/contact" aria-label="Office address" className="tile flex size-9 items-center justify-center rounded-full! text-brand-600 hover:text-brand-700">
                 <Icon name="pin" className="size-4" />
               </Link>
             </div>

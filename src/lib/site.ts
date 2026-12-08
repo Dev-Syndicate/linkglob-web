@@ -10,15 +10,16 @@ export const contact = {
   ],
 };
 
+// icon matches each page's hero icon; desc is the one-liner shown in the nav dropdown
 export const services = [
-  { href: "/services/wholesale", label: "Wholesale" },
-  { href: "/services/reseller", label: "Reseller Programme" },
-];
+  { href: "/services/wholesale", label: "Wholesale", icon: "globe", desc: "A-Z termination with 90%+ CLI routes" },
+  { href: "/services/reseller", label: "Reseller Programme", icon: "store", desc: "Sell VoIP under your own brand" },
+] as const;
 
 export const solutions = [
-  { href: "/solutions/business-voip", label: "Corporate Business VoIP" },
-  { href: "/solutions/call-center", label: "Call Center / BPO" },
-  { href: "/solutions/ip-pbx", label: "Unified Solutions – IP-PBX" },
-];
+  { href: "/solutions/business-voip", label: "Corporate Business VoIP", icon: "phoneForward", desc: "A business phone system that goes live instantly" },
+  { href: "/solutions/call-center", label: "Call Center / BPO", icon: "headset", desc: "Inbound and outbound support teams" },
+  { href: "/solutions/ip-pbx", label: "Unified Solutions – IP-PBX", icon: "server", desc: "A cloud PBX that scales with you" },
+] as const;
 
 export const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
