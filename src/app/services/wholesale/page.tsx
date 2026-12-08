@@ -43,10 +43,10 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
-      <Section title="Getting started is fast and simple">
+      <Section brand title="Getting started is fast and simple">
         <ol className="grid gap-6 sm:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s} className="card p-6">
+            <li key={s} className="card p-6 text-body">
               <span className="flex size-10 items-center justify-center rounded-full bg-brand-600 font-semibold text-on-brand shadow-lg shadow-brand-600/25">{i + 1}</span>
               <p className="mt-4">{s}</p>
             </li>

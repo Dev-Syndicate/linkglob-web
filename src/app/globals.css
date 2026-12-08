@@ -37,3 +37,180 @@ body {
     radial-gradient(50% 70% at 0% 100%, var(--color-glow-soft) 0%, transparent 60%),
     linear-gradient(180deg, var(--color-surface) 0%, var(--color-page) 100%);
 }
+
+/* Full-width primary-color band (Section brand) with a soft light glow */
+@utility brand-band {
+  background:
+    radial-gradient(60% 90% at 90% 0%, color-mix(in srgb, var(--color-brand-300) 35%, transparent) 0%, transparent 60%),
+    radial-gradient(50% 80% at 0% 100%, color-mix(in srgb, var(--color-brand-700) 70%, transparent) 0%, transparent 60%),
+    var(--color-brand-600);
+}
+
+/* ───────────── Motion ─────────────
+ * Looping motion for the decorative mock screens.
+ * Everything is off for visitors who ask for reduced motion.
+ */
+
+/* Animated dashed connector (replaces static dashed borders) */
+.flow-line {
+  position: relative;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-brand-300) 0 6px, transparent 6px 12px);
+}
+
+/* Scroll-in reveal for every card, pure CSS (no JS, so nothing can clash with hydration).
+ * Browsers without scroll-driven animations simply show the cards. `data-no-reveal` opts out. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .card:not([data-no-reveal]) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; translate: 0 40px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-line { animation: flow 0.7s linear infinite; }
+
+  /* rows slide in one after another, hold, then fade and repeat */
+  .anim-row { animation: row-cycle 7s ease-in-out infinite both; }
+
+  /* incoming-call ripple */
+  .anim-ring { animation: ring 1.6s ease-out infinite; }
+  .anim-wiggle { animation: wiggle 1.6s ease-in-out infinite; }
+
+  /* live status dot */
+  .anim-ping { animation: ping 1.8s ease-out infinite; }
+
+  /* CTA network: a call pulse travels each link (hidden when motion is off); broadcast rings expand and fade */
+  .anim-link { stroke-opacity: 1; stroke-dasharray: 0.12 0.88; animation: link-pulse 2.4s linear infinite; }
+  .anim-signal { transform-box: fill-box; transform-origin: center; animation: signal 2.4s ease-out infinite both; }
+
+  /* highlight that moves from one target to the next */
+  .anim-pick { outline: 2px solid transparent; outline-offset: 2px; animation: pick 6s ease-in-out infinite; }
+
+  /* toggle switching on */
+  .anim-toggle { animation: toggle-track 6s ease-in-out infinite; }
+  .anim-toggle > span { animation: toggle-knob 6s ease-in-out infinite; animation-delay: inherit; }
+
+  /* chart bars growing */
+  .anim-bar { transform-origin: bottom; animation: bar 4.5s ease-in-out infinite; }
+
+  /* data packet travelling along a .flow-line */
+  .anim-packet {
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 9999px;
+    background: var(--color-brand-600);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand-600) 20%, transparent);
+    animation: packet 2.4s linear infinite;
+  }
+
+  /* gentle float for hero visuals */
+  .anim-float { animation: float 6s ease-in-out infinite; }
+}
+
+@keyframes flow { to { background-position: 12px 0; } }
+
+@keyframes row-cycle {
+  0% { opacity: 0; translate: 0 10px; }
+  8%, 85% { opacity: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; translate: 0 -6px; }
+}
+
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-600) 45%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+@keyframes wiggle {
+  0%, 50%, 100% { rotate: 0deg; }
+  10%, 30% { rotate: -12deg; }
+  20%, 40% { rotate: 12deg; }
+}
+
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+
+@keyframes pick {
+  0%, 4% { outline-color: transparent; translate: 0 0; }
+  8%, 28% { outline-color: var(--color-brand-300); translate: -4px 0; }
+  33%, 100% { outline-color: transparent; translate: 0 0; }
+}
+
+@keyframes toggle-track {
+  0%, 10% { background-color: var(--color-line-strong); }
+  16%, 88% { background-color: var(--color-brand-600); }
+  94%, 100% { background-color: var(--color-line-strong); }
+}
+@keyframes toggle-knob {
+  0%, 10% { translate: -12px 0; }
+  16%, 88% { translate: 0 0; }
+  94%, 100% { translate: -12px 0; }
+}
+
+@keyframes bar {
+  0% { scale: 1 0.15; }
+  30%, 75% { scale: 1 1; }
+  100% { scale: 1 0.15; }
+}
+
+@keyframes packet {
+  0% { left: 0%; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* Steps timeline: each segment fills top-to-bottom and each number lights up as it scrolls past mid-screen */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps-fill {
+      animation: fill-down linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 50%;
+    }
+    .steps-wave {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%; /* fully drawn once the whole wave is on screen */
+    }
+    .steps-node {
+      animation: node-on linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 40%;
+    }
+  }
+}
+@keyframes fill-down {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+@keyframes link-pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes signal {
+  from { scale: 0.15; opacity: 0.9; }
+  to { scale: 1.6; opacity: 0; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes node-on {
+  from { scale: 0.6; opacity: 0.35; }
+  to { scale: 1; opacity: 1; }
+}

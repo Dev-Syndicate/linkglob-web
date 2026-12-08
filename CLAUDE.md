@@ -4,9 +4,9 @@
 
 Redesign of https://www.linkglob.com/ for LinkGlob LLC (USA VoIP provider). All source copy, contact details, assets and known issues are in [CONTENT.md](CONTENT.md). Use it as the single source of truth for content.
 
-## Fixed sitemap: exactly 8 pages
+## Fixed sitemap: exactly 10 pages
 
-The site has **only these 8 pages**. Do not add, remove or rename routes (no blog, pricing, login, landing or extra pages) unless the user explicitly asks.
+The site has **only these 10 pages**. Do not add, remove or rename routes (no blog, pricing, login, landing or extra pages) unless the user explicitly asks.
 
 | # | Route | File | Old URL |
 |---|---|---|---|
@@ -18,9 +18,11 @@ The site has **only these 8 pages**. Do not add, remove or rename routes (no blo
 | 6 | `/solutions/call-center` | `src/app/solutions/call-center/page.tsx` | `SolCallcenter.html` |
 | 7 | `/solutions/ip-pbx` | `src/app/solutions/ip-pbx/page.tsx` | `SolIPBX.html` |
 | 8 | `/contact` | `src/app/contact/page.tsx` | `Contactus.html` |
+| 9 | `/privacy` | `src/app/privacy/page.tsx` | (new, linked from footer) |
+| 10 | `/terms` | `src/app/terms/page.tsx` | (new, linked from footer) |
 
 - "Services" and "Solutions" are nav dropdown groups only, not pages. There is no `/services` or `/solutions` index page.
-- Old `.html` URLs should 301-redirect to these routes (in `next.config.ts`).
+- Old `.html` URLs (pages 1-8) should 301-redirect to these routes (in `next.config.ts`).
 - Every page sets its own `metadata` title; the root layout adds the `%s | Linkglob` template.
 
 ## Colors: single source of truth
@@ -37,10 +39,14 @@ All colors live in [src/app/theme.css](src/app/theme.css). Changing a value ther
 
 - **No pill badges / tag chips anywhere.** No small rounded-full labels with a tinted background (like "Welcome to Linkglob", "A-Z termination", "Services" eyebrows, "Premium"/"Live" status chips). Use a plain heading, an icon tile, or plain colored text instead. `rounded-full` is only for buttons, avatars/dots and the scrolled navbar.
 - No outlines/borders on `card` and `tile`; they separate by shadow and gradient only.
+- For a primary-color section use `<Section brand>` (the `brand-band` utility). Cards inside it need `text-body` so their text doesn't inherit the white.
+- **Motion:** all animation lives in `globals.css` (`anim-*` classes, `flow-line`, and the CSS scroll-driven reveal on every `main .card`). Reuse those classes; keep motion CSS-only (no JS that edits server-rendered markup, it breaks hydration), and keep it inside `prefers-reduced-motion: no-preference`. Add `data-no-reveal` to a card that animates itself.
 
 ## Stack
 
-Next.js 16 (App Router, `src/` dir, Turbopack), React 19, TypeScript, Tailwind CSS 4, ESLint, npm.
+Next.js 16 (App Router, `src/` dir, Turbopack), React 19, TypeScript, Tailwind CSS 4, ESLint, **pnpm** (pinned via `packageManager` in `package.json`; don't use npm or yarn, and don't commit any other lockfile).
 
-- `npm run dev`: dev server
-- `npm run build`: production build (must pass before calling work done)
+- `pnpm install`: install dependencies
+- `pnpm dev`: dev server
+- `pnpm build`: production build (must pass before calling work done)
+- `pnpm lint`: ESLint
