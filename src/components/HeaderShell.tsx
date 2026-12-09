@@ -22,7 +22,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         onClick={onClick}
         onMouseLeave={() => setMenuClosed(false)}
         data-menu-closed={menuClosed || undefined}
-        className="relative mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border-[3px] border-brand-600 bg-surface/90 px-4 shadow-xl shadow-brand-500/25 backdrop-blur-md sm:px-6"
+        className="relative mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full bg-surface/90 px-4 shadow-xl shadow-brand-500/25 backdrop-blur-md sm:px-6"
       >
         {children}
       </div>

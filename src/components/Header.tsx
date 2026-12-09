@@ -99,8 +99,7 @@ export function Header() {
         </Link>
 
         {/* absolutely centered so the links sit in the true middle regardless of logo/button widths */}
-        {/* -bottom-[2px]: the active tab reaches into the 3px bottom border (same blue), never past it, at any zoom */}
-        <nav ref={navRef} className="absolute top-0 -bottom-[2px] left-1/2 hidden -translate-x-1/2 items-stretch gap-2 text-sm font-medium text-body lg:flex">
+        <nav ref={navRef} className="absolute inset-y-0 left-1/2 hidden -translate-x-1/2 items-stretch gap-2 text-sm font-medium text-body lg:flex">
           <span ref={tabRef} aria-hidden className={tab} />
           <Link href="/" data-active={path === "/" || undefined} aria-current={path === "/" ? "page" : undefined} className={pill(path === "/")}>Home</Link>
           <Link href="/about" data-active={path === "/about" || undefined} aria-current={path === "/about" ? "page" : undefined} className={pill(path === "/about")}>About Us</Link>
