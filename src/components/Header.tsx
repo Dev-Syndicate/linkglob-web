@@ -12,13 +12,13 @@ import { Icon, type IconName } from "./icons";
 // new link on navigation. The before/after squares are inverted corners (radial-gradient
 // cut-outs) that flare it into the border; they overlap the tab by 1px so no hairline seam shows.
 const tab =
-  "pointer-events-none absolute top-2 bottom-0 left-0 rounded-t-2xl bg-linear-to-b from-brand-500 to-brand-600 opacity-0 " +
+  "pointer-events-none absolute top-2 bottom-0 left-0 rounded-t-2xl bg-linear-to-b from-brand-500 to-brand-600 opacity-0 in-data-top:opacity-0! " +
   "transition-[translate,width,opacity] duration-300 ease-out motion-reduce:transition-none " +
   "before:absolute before:bottom-0 before:-left-[15px] before:size-4 before:bg-[radial-gradient(circle_at_0_0,transparent_15.5px,var(--color-brand-600)_16px)] " +
   "after:absolute after:bottom-0 after:-right-[15px] after:size-4 after:bg-[radial-gradient(circle_at_100%_0,transparent_15.5px,var(--color-brand-600)_16px)]";
 // Active label turns white and drops 4px to sit centred in the tab (which starts 8px below the top).
 const pill = (active: boolean) =>
-  `relative flex items-center gap-1 px-5 transition-[color,translate] duration-300 ${active ? "translate-y-1 text-on-brand" : "hover:text-brand-600"}`;
+  `relative flex items-center gap-1 px-5 transition-[color,translate] duration-300 ${active ? "translate-y-1 text-on-brand in-data-top:translate-y-0! in-data-top:text-brand-600!" : "hover:text-brand-600"}`;
 
 type MenuItem = { href: string; label: string; icon: IconName; desc: string };
 
