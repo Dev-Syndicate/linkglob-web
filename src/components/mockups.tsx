@@ -117,35 +117,6 @@ export function ResellerMock() {
   );
 }
 
-export function CallVolumeMock() {
-  const bars = [
-    { d: "Mon", in: 30, out: 18 },
-    { d: "Tue", in: 42, out: 22 },
-    { d: "Wed", in: 38, out: 30 },
-    { d: "Thu", in: 55, out: 34 },
-    { d: "Fri", in: 64, out: 40 },
-  ];
-  return (
-    <div aria-hidden className="tile p-4">
-      <div className="flex items-center justify-between text-sm">
-        <span className="font-semibold text-ink">Inbound / outbound</span>
-        <span className="text-xs text-muted">This week</span>
-      </div>
-      <div className="mt-4 flex h-24 items-end justify-between gap-2">
-        {bars.map((b, i) => (
-          <div key={b.d} className="flex flex-1 flex-col items-center gap-1">
-            <div className="flex w-full items-end justify-center gap-0.5">
-              <span className="anim-bar w-2.5 rounded-t bg-brand-600" style={{ height: `${b.in}px`, animationDelay: `${i * 0.15}s` }} />
-              <span className="anim-bar w-2.5 rounded-t bg-brand-200" style={{ height: `${b.out}px`, animationDelay: `${i * 0.15 + 0.08}s` }} />
-            </div>
-            <span className="text-[10px] text-brand-600">{b.d}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function PbxMock() {
   return (
     <div aria-hidden className="flex items-center gap-3">

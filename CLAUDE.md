@@ -4,9 +4,9 @@
 
 Redesign of https://www.linkglob.com/ for LinkGlob LLC (USA VoIP provider). All source copy, contact details, assets and known issues are in [CONTENT.md](CONTENT.md). Use it as the single source of truth for content.
 
-## Fixed sitemap: exactly 10 pages
+## Fixed sitemap: exactly 9 pages
 
-The site has **only these 10 pages**. Do not add, remove or rename routes (no blog, pricing, login, landing or extra pages) unless the user explicitly asks.
+The site has **only these 9 pages**. Do not add, remove or rename routes (no blog, pricing, login, landing or extra pages) unless the user explicitly asks.
 
 | # | Route | File | Old URL |
 |---|---|---|---|
@@ -15,14 +15,14 @@ The site has **only these 10 pages**. Do not add, remove or rename routes (no bl
 | 3 | `/services/wholesale` | `src/app/services/wholesale/page.tsx` | `SerWholesale.html` |
 | 4 | `/services/reseller` | `src/app/services/reseller/page.tsx` | `SerReseller.html` |
 | 5 | `/solutions/business-voip` | `src/app/solutions/business-voip/page.tsx` | `SolCorporateBusinessVoip.html` |
-| 6 | `/solutions/call-center` | `src/app/solutions/call-center/page.tsx` | `SolCallcenter.html` |
-| 7 | `/solutions/ip-pbx` | `src/app/solutions/ip-pbx/page.tsx` | `SolIPBX.html` |
-| 8 | `/contact` | `src/app/contact/page.tsx` | `Contactus.html` |
-| 9 | `/privacy` | `src/app/privacy/page.tsx` | (new, linked from footer) |
-| 10 | `/terms` | `src/app/terms/page.tsx` | (new, linked from footer) |
+| 6 | `/solutions/ip-pbx` | `src/app/solutions/ip-pbx/page.tsx` | `SolIPBX.html` |
+| 7 | `/contact` | `src/app/contact/page.tsx` | `Contactus.html` |
+| 8 | `/privacy` | `src/app/privacy/page.tsx` | (new, linked from footer) |
+| 9 | `/terms` | `src/app/terms/page.tsx` | (new, linked from footer) |
 
 - "Services" and "Solutions" are nav dropdown groups only, not pages. There is no `/services` or `/solutions` index page.
-- Old `.html` URLs (pages 1-8) should 301-redirect to these routes (in `next.config.ts`).
+- Old `.html` URLs (pages 1-7) should 301-redirect to these routes (in `next.config.ts`).
+- Call Center / BPO was removed at the client's request: `SolCallcenter.html` and `/solutions/call-center` redirect to `/solutions/business-voip`.
 - Every page sets its own `metadata` title; the root layout adds the `%s | Linkglob` template.
 
 ## Colors: single source of truth

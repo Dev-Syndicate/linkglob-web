@@ -5,7 +5,7 @@ import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact LinkGlob LLC in Sacramento, CA: sales, technical (NOC) and billing.",
+  description: "Contact LinkGlob LLC in Folsom, CA: sales, technical (NOC) and billing.",
 };
 
 export default function Page() {

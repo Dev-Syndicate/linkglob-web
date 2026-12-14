@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "Linkglob", template: "%s | Linkglob" },
-  description: "USA-based premium-quality VoIP service provider: wholesale termination, reseller programme, business VoIP, call center and IP-PBX solutions.",
+  description: "USA-based premium-quality VoIP service provider: wholesale termination, reseller programme, business VoIP and IP-PBX solutions.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -13,7 +13,7 @@ Copy is **verbatim** from the live site (typos and odd wording included) so noth
 | Brand | Link Glob / Linkglob |
 | Industry | VoIP / telecom carrier (wholesale termination, reseller, business VoIP, call center, IP-PBX) |
 | Location | USA |
-| Office | 1425 River Park Drive, Ste 401, Sacramento, CA 95815 |
+| Office | 80 Blue Ravine Rd, Ste 105, Folsom, CA 95630-4799 (updated by the client; the old site lists 1425 River Park Drive, Ste 401, Sacramento, CA 95815) |
 | Telephone | +1 916 226 6066 |
 | Fax | +1 916 290 0606 |
 | Sales | sales@linkglob.com |
@@ -42,7 +42,7 @@ Copy is **verbatim** from the live site (typos and odd wording included) so noth
 | `SerWholesale.html` | Wholesale VoIP Termination | `/services/wholesale` |
 | `SerReseller.html` | Reseller Programme | `/services/reseller` |
 | `SolCorporateBusinessVoip.html` | Corporate Business VOIP Solutions for Your Company | `/solutions/business-voip` |
-| `SolCallcenter.html` | Call Center Solution | `/solutions/call-center` |
+| `SolCallcenter.html` | Call Center Solution | removed at client request, redirects to `/solutions/business-voip` |
 | `SolIPBX.html` | Unified Solution - IPBX | `/solutions/ip-pbx` |
 | `Contactus.html` | LinkGlob LLC. (contact) | `/contact` |
 
@@ -224,7 +224,7 @@ Please give us a call or write to us today to find out more about how Link Glob 
 
 **H1: LinkGlob LLC.**
 
-- **Office:** 1425 River Park Drive, Ste 401, Sacramento, CA 95815
+- **Office:** 80 Blue Ravine Rd, Ste 105, Folsom, CA 95630-4799
 - **Telephone:** +1 916 226 6066
 - **Fax:** +1 916 290 0606
 - **Sales:** sales@linkglob.com

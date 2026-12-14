@@ -1,6 +1,6 @@
 export const contact = {
   company: "LinkGlob LLC",
-  address: "1425 River Park Drive, Ste 401, Sacramento, CA 95815",
+  address: "80 Blue Ravine Rd, Ste 105, Folsom, CA 95630-4799",
   phone: "+1 916 226 6066",
   fax: "+1 916 290 0606",
   emails: [
@@ -18,7 +18,6 @@ export const services = [
 
 export const solutions = [
   { href: "/solutions/business-voip", label: "Corporate Business VoIP", icon: "phoneForward", desc: "A business phone system that goes live instantly" },
-  { href: "/solutions/call-center", label: "Call Center / BPO", icon: "headset", desc: "Inbound and outbound support teams" },
   { href: "/solutions/ip-pbx", label: "Unified Solutions – IP-PBX", icon: "server", desc: "A cloud PBX that scales with you" },
 ] as const;
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLink, CardLabel, Compliance, ContactCta, IconTile, Section, SignalWaves } from "@/components/blocks";
 import { StepsPath } from "@/components/StepsPath";
 import { Icon, type IconName } from "@/components/icons";
-import { CallVolumeMock, ForwardingMock, PbxMock, PortalMock, ResellerMock, RoutesMock } from "@/components/mockups";
+import { ForwardingMock, PbxMock, PortalMock, ResellerMock, RoutesMock } from "@/components/mockups";
 
 // Every claim on this page comes from the client's own copy (CONTENT.md). No invented stats, logos or reviews.
 
@@ -26,7 +26,7 @@ const audiences: { name: string; icon: IconName; text: string }[] = [
   { name: "Enterprises", icon: "building", text: "Scalable voice and IP-PBX for large teams." },
 ];
 
-type Offer = { icon: IconName; label: string; title: string; text: string; href: string; visual: React.ReactNode; wide?: boolean };
+type Offer = { icon: IconName; label: string; title: string; text: string; href: string; visual: React.ReactNode };
 
 const offers: Offer[] = [
   {
@@ -36,7 +36,6 @@ const offers: Offer[] = [
     text: "More than 90% CLI routes for carriers, call centers, resellers and VoIP providers, on pay-as-you-go with no volume commitments.",
     href: "/services/wholesale",
     visual: <RoutesMock />,
-    wide: true,
   },
   {
     icon: "phoneForward",
@@ -45,7 +44,6 @@ const offers: Offer[] = [
     text: "Business VoIP that is simple to set up and goes live instantly, with call forwarding rules you control.",
     href: "/solutions/business-voip",
     visual: <ForwardingMock />,
-    wide: true,
   },
   {
     icon: "store",
@@ -54,14 +52,6 @@ const offers: Offer[] = [
     text: "SIP termination, SIP trunking and more, with no large upfront investment.",
     href: "/services/reseller",
     visual: <ResellerMock />,
-  },
-  {
-    icon: "headset",
-    label: "Call Center",
-    title: "Customer service that scales",
-    text: "Flexible, high-quality customer care with a focus on inbound and outbound technical support.",
-    href: "/solutions/call-center",
-    visual: <CallVolumeMock />,
   },
   {
     icon: "server",
@@ -212,9 +202,9 @@ export default function Home() {
 
       {/* 4. Services */}
       <Section title="Everything you need to carry and manage calls" intro="Wholesale termination, reseller tools and business solutions from one provider.">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {offers.map((o) => (
-            <article key={o.href} className={`card flex flex-col gap-8 p-7 ${o.wide ? "lg:col-span-3" : "lg:col-span-2"}`}>
+            <article key={o.href} className="card flex flex-col gap-8 p-7">
               <div>
                 <CardLabel icon={o.icon} label={o.label} />
                 <h3 className="mt-6 text-2xl font-semibold tracking-tight text-ink">{o.title}</h3>

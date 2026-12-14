@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
       ["/SerWholesale.html", "/services/wholesale"],
       ["/SerReseller.html", "/services/reseller"],
       ["/SolCorporateBusinessVoip.html", "/solutions/business-voip"],
-      ["/SolCallcenter.html", "/solutions/call-center"],
+      ["/SolCallcenter.html", "/solutions/business-voip"],
+      ["/solutions/call-center", "/solutions/business-voip"],
       ["/SolIPBX.html", "/solutions/ip-pbx"],
       ["/Contactus.html", "/contact"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
