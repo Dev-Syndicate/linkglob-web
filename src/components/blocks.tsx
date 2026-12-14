@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "./icons";
-import { contact, tel } from "@/lib/site";
+import { contact, registrations, tel } from "@/lib/site";
 
 export function IconTile({ name }: { name: IconName }) {
   return (
@@ -176,5 +176,30 @@ export function ContactCta({ text }: { text: string }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** FCC registrations grid (public records). The middle card is tinted, like a highlighted plan. */
+export function Compliance() {
+  return (
+    <Section
+      title="Licensed and FCC registered"
+      intro="LinkGlob LLC is a registered U.S. voice service provider. Every number below can be checked in the FCC's public records."
+    >
+      <div className="grid gap-6 md:grid-cols-3">
+        {registrations.map((r, i) => (
+          <div key={r.short} className={`card p-7 ${i === 1 ? "bg-none! bg-brand-50" : ""}`}>
+            <span className={`flex size-12 items-center justify-center rounded-full text-brand-600 ${i === 1 ? "bg-brand-100" : "bg-brand-50"}`}>
+              <Icon name={r.icon} className="size-6" />
+            </span>
+            <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{r.title}</h3>
+            <p className="mt-1 font-mono text-sm font-medium text-brand-600">
+              {r.short} {r.value}
+            </p>
+            <p className="mt-3">{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
   );
 }

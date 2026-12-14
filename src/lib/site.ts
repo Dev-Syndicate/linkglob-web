@@ -22,4 +22,20 @@ export const solutions = [
   { href: "/solutions/ip-pbx", label: "Unified Solutions – IP-PBX", icon: "server", desc: "A cloud PBX that scales with you" },
 ] as const;
 
+// Public FCC records (FCC.report), see CONTENT.md
+export const registrations = [
+  {
+    icon: "shield", short: "FRN", value: "0022325971", title: "FCC Registered",
+    text: "LinkGlob LLC is registered with the Federal Communications Commission as a U.S. voice service provider.",
+  },
+  {
+    icon: "document", short: "499 Filer ID", value: "834413", title: "FCC Form 499 Filer",
+    text: "We file FCC Form 499, required for telecommunications and interconnected VoIP providers operating in the U.S.",
+  },
+  {
+    icon: "phone", short: "RMD", value: "RMD0002340", title: "Robocall Mitigation",
+    text: "Listed in the FCC Robocall Mitigation Database, certifying our STIR/SHAKEN implementation and robocall mitigation program.",
+  },
+] as const;
+
 export const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;

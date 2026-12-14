@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLink, CardLabel, ContactCta, IconTile, Section, SignalWaves } from "@/components/blocks";
+import { ArrowLink, CardLabel, Compliance, ContactCta, IconTile, Section, SignalWaves } from "@/components/blocks";
 import { StepsPath } from "@/components/StepsPath";
 import { Icon, type IconName } from "@/components/icons";
 import { CallVolumeMock, ForwardingMock, PbxMock, PortalMock, ResellerMock, RoutesMock } from "@/components/mockups";
@@ -246,6 +246,9 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      {/* 5b. Compliance: FCC registrations build trust */}
+      <Compliance />
 
       {/* 6. How to start: removes friction before the ask */}
       <Section brand title="Start in three simple steps" intro="Test our routes on your own traffic before you commit.">

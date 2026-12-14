@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./icons";
-import { contact, services, solutions, tel } from "@/lib/site";
+import { contact, registrations, services, solutions, tel } from "@/lib/site";
 
 const company = [
   { href: "/", label: "Home" },
@@ -63,7 +63,12 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 rounded-2xl bg-page px-6 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {contact.company}. All rights reserved.</p>
+          <div>
+            <p>© 2026 {contact.company}. All rights reserved.</p>
+            <p className="mt-1 text-xs">
+              {registrations.map((r) => `${r.short} ${r.value}`).join(" · ")}
+            </p>
+          </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
             {contact.emails.map((e) => (
               <li key={e.address}>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactCta, PageHero, Prose, Section } from "@/components/blocks";
+import { Compliance, ContactCta, PageHero, Prose, Section } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -36,6 +36,7 @@ export default function Page() {
           </p>
         </Prose>
       </Section>
+      <Compliance />
       <ContactCta text="Want to know how our routes can work for your business?" />
     </>
   );

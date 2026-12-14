@@ -22,6 +22,15 @@ Copy is **verbatim** from the live site (typos and odd wording included) so noth
 | Payments | PayPal (verified badge links to `https://www.paypal.com/us/verified/pal=billing%40linkglob%2ecom`) |
 | Copyright | "Copyright © 2022 Linkglob LLC. All rights reserved" (Contact page still says 2017) |
 
+### FCC registrations (public records, via FCC.report; supplied by the client)
+
+| Registration | Value | What it means |
+|---|---|---|
+| FCC Registration Number (FRN) | 0022325971 | Identifies the company with the FCC |
+| FCC Form 499 Filer ID | 834413 | Required for telecom and interconnected VoIP providers operating in the U.S. |
+| Robocall Mitigation Database (RMD) ID | RMD0002340 | Certifies STIR/SHAKEN implementation and robocall mitigation compliance |
+| Contact number listed | (916) 226-6066 | Same as the main telephone |
+
 ---
 
 ## 2. Sitemap and suggested Next.js routes
