@@ -18,9 +18,6 @@ const stats: { value: string; label: string; icon: IconName }[] = [
 const audiences: { name: string; icon: IconName; text: string }[] = [
   { name: "Carriers", icon: "globe", text: "A-Z termination to extend your network's reach." },
   { name: "VoIP service providers", icon: "route", text: "Stable upstream routes for your customers' calls." },
-  { name: "Call centers", icon: "headset", text: "High-capacity routes for heavy call volumes." },
-  { name: "Call shops", icon: "store", text: "Low rates on the destinations your customers dial." },
-  { name: "Calling card & PC-to-phone", icon: "wallet", text: "Prepaid-friendly routes to any destination." },
   { name: "Resellers", icon: "users", text: "Sell VoIP under your own brand." },
   { name: "Small businesses", icon: "phone", text: "Business-grade calling with no volume commitments." },
   { name: "Enterprises", icon: "building", text: "Scalable voice and IP-PBX for large teams." },
@@ -33,7 +30,7 @@ const offers: Offer[] = [
     icon: "globe",
     label: "Wholesale",
     title: "Wide coverage, tier-1 quality",
-    text: "More than 90% CLI routes for carriers, call centers, resellers and VoIP providers, on pay-as-you-go with no volume commitments.",
+    text: "More than 90% CLI routes for carriers, resellers and VoIP providers, on pay-as-you-go with no volume commitments.",
     href: "/services/wholesale",
     visual: <RoutesMock />,
   },
@@ -183,9 +180,10 @@ export default function Home() {
 
       {/* 3. Who it's for: lets visitors self-identify */}
       <Section title="Built for anyone who carries voice traffic" intro="From global carriers to growing businesses, we route calls for:">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* five cards: 3 + 2 on desktop, last one full width on tablet, so no row has a gap */}
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {audiences.map((a, i) => (
-            <li key={a.name} className="card group relative p-6 transition-[transform,box-shadow] duration-300 hover:[transform:translateY(-4px)] hover:shadow-xl hover:shadow-brand-600/15">
+            <li key={a.name} className="card group relative p-6 sm:last:col-span-2 lg:col-span-2 lg:nth-[n+4]:col-span-3 transition-[transform,box-shadow] duration-300 hover:[transform:translateY(-4px)] hover:shadow-xl hover:shadow-brand-600/15">
               <span className="relative flex size-12 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-on-brand">
                 {/* ripple rolls across the grid card by card, like a signal moving through a network */}
                 <span aria-hidden className="anim-ripple absolute inset-0 rounded-full border-2 border-brand-300 opacity-0" style={{ animationDelay: `${i * 0.45}s` }} />

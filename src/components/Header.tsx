@@ -95,7 +95,7 @@ export function Header() {
   return (
     <HeaderShell>
         <Link href="/">
-          <Image src="/logo.png" alt="Linkglob" width={303} height={128} loading="eager" className="h-11 w-auto" />
+          <Image src="/linkglob-horizontal.png" alt="LinkGlob" width={1582} height={260} sizes="290px" loading="eager" className="h-8 w-auto xl:h-10" />
         </Link>
 
         {/* absolutely centered so the links sit in the true middle regardless of logo/button widths */}

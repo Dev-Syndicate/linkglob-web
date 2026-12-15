@@ -34,8 +34,8 @@ export default function Page() {
         <Prose>
           <p>Link Glob is a fast-growing telecommunications service provider in the US.</p>
           <p>
-            We offer more than 90% CLI routes to carriers, small businesses, call centers, call shops, PC-to-phone and
-            calling card providers, resellers and other VoIP service providers.
+            We offer more than 90% CLI routes to carriers, small businesses, resellers and other VoIP
+            service providers.
           </p>
           <p>
             Our pay-as-you-go model gives you tier-1 quality with no volume commitments, complicated agreements or
