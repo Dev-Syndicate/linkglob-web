@@ -1,40 +1,29 @@
 export const contact = {
   company: "LinkGlob LLC",
-  address: "80 Blue Ravine Rd, Ste 105, Folsom, CA 95630-4799",
+  address: ["80 Blue Ravine Rd, Ste 105", "Folsom, CA 95630-4799"],
   phone: "+1 916 226 6066",
   fax: "+1 916 290 0606",
-  emails: [
-    { label: "Sales", address: "sales@linkglob.com" },
-    { label: "Technical (NOC)", address: "noc@linkglob.com" },
-    { label: "Billing", address: "billing@linkglob.com" },
-  ],
+  sales: "sales@linkglob.com",
+  billing: "billing@linkglob.com",
+  support: "noc@linkglob.com",
 };
 
 // icon matches each page's hero icon; desc is the one-liner shown in the nav dropdown
 export const services = [
-  { href: "/services/wholesale", label: "Wholesale", icon: "globe", desc: "A-Z termination with 90%+ CLI routes" },
-  { href: "/services/reseller", label: "Reseller Programme", icon: "store", desc: "Sell VoIP under your own brand" },
+  { href: "/services/wholesale", label: "Wholesale A-Z Termination", icon: "globe", desc: "International voice termination" },
+  { href: "/services/reseller", label: "Reseller Programme", icon: "store", desc: "Offer VoIP under your own brand" },
 ] as const;
 
 export const solutions = [
-  { href: "/solutions/business-voip", label: "Corporate Business VoIP", icon: "phoneForward", desc: "A business phone system that goes live instantly" },
-  { href: "/solutions/ip-pbx", label: "Unified Solutions – IP-PBX", icon: "server", desc: "A cloud PBX that scales with you" },
+  { href: "/solutions/business-voip", label: "Corporate Business VoIP", icon: "phoneForward", desc: "Flexible calling and call forwarding" },
+  { href: "/solutions/ip-pbx", label: "Unified Communications – IP-PBX", icon: "server", desc: "Calls and extensions on one IP-based system" },
 ] as const;
 
-// Public FCC records (FCC.report), see CONTENT.md
+// Identifiers only: the client wants status and STIR/SHAKEN statements verified against FCC records before we publish any.
 export const registrations = [
-  {
-    icon: "shield", short: "FRN", value: "0022325971", title: "FCC Registered",
-    text: "LinkGlob LLC is registered with the Federal Communications Commission as a U.S. voice service provider.",
-  },
-  {
-    icon: "document", short: "499 Filer ID", value: "834413", title: "FCC Form 499 Filer",
-    text: "We file FCC Form 499, required for telecommunications and interconnected VoIP providers operating in the U.S.",
-  },
-  {
-    icon: "phone", short: "RMD", value: "RMD0002340", title: "Robocall Mitigation",
-    text: "Listed in the FCC Robocall Mitigation Database, certifying our STIR/SHAKEN implementation and robocall mitigation program.",
-  },
+  { icon: "shield", short: "FRN", value: "0022325971", title: "FCC Registration Number (FRN)" },
+  { icon: "document", short: "499 Filer ID", value: "834413", title: "FCC Form 499 Filer ID" },
+  { icon: "phone", short: "RMD", value: "RMD0002340", title: "Robocall Mitigation Database ID" },
 ] as const;
 
 export const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;

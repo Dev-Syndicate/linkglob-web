@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { ContactCta, FeatureList, PageHero, Prose, Section } from "@/components/blocks";
+import { CardGrid, ContactCta, Faq, FeatureList, PageHero, Prose, Section } from "@/components/blocks";
+import { BusinessVoipVisual } from "@/components/hero-visuals";
+import { ForwardingMock } from "@/components/mockups";
+import { contact } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Corporate Business VoIP",
-  description: "Corporate business VoIP that is simple to set up, goes live instantly and puts you in control of your phone system.",
+  title: "Corporate Business VoIP Solutions",
+  description: "A flexible business phone system from LinkGlob: manage incoming and outgoing calls, configure call forwarding and adapt the setup to your team.",
 };
 
 export default function Page() {
@@ -11,38 +14,78 @@ export default function Page() {
     <>
       <PageHero
         icon="phoneForward"
-        title="Corporate Business VoIP Solutions for Your Company"
-        intro="Business VoIP that is simple to set up and goes live instantly."
+        visual={<BusinessVoipVisual />}
+        title="Corporate Business VoIP Solutions"
+        subtitle="Smarter Business Calling. Flexible Communication. Better Control."
+        intro={[
+          "Give your business a flexible phone system with LinkGlob's Corporate Business VoIP solutions.",
+          "Manage incoming and outgoing business calls, configure call forwarding and adapt your communication setup to your team's requirements.",
+          "Whether you operate a single office or manage multiple departments, our business VoIP solutions are designed to make business communication easier to manage.",
+        ]}
+        primary={{ label: "Request a Business VoIP Consultation", href: "/contact" }}
+        secondary={{ label: "Contact Sales", href: `mailto:${contact.sales}` }}
       />
-      <Section>
-        <Prose>
-          <p>
-            Adjust your call forwarding rules with the help of our expert customer support team. The visual interface of
-            your online Link Glob account is simple, so you can change your phone system quickly, whenever you need to.
-            The system can be tailored to the exact needs of your business, improving communication within your company
-            and with your customers and clients.
-          </p>
-          <p>
-            What your business wants from a phone system provider is a partner: one that goes above and beyond to make
-            sure your business runs as efficiently as you want it to. Link Glob takes the time to make sure your VoIP
-            communication gives you exactly what you need to make an impact on your clients and manage efficiently, with
-            high-quality assistance on top of high-quality service.
-          </p>
-        </Prose>
-      </Section>
-      <Section title="You can count on us to">
-        <FeatureList
+      <Section title="Business Communication Features">
+        <CardGrid
           items={[
-            "Never drop your calls",
-            "Accurately record all your voicemail",
-            "Forward your calls exactly the way you need",
-            "Let you make changes yourself when necessary",
-            "Tailor the system to your business",
-            "Give you complete control over how your phone system works",
+            { icon: "phoneForward", title: "Flexible Call Forwarding", text: "Configure incoming call forwarding according to your business needs and availability." },
+            { icon: "phone", title: "Centralized Call Management", text: "Manage your business calling arrangements through the available online account interface." },
+            { icon: "mail", title: "Voicemail Management", text: "Use supported voicemail features to help manage calls when your team is unavailable." },
+            { icon: "server", title: "Business-Focused Configuration", text: "Adapt supported phone system settings to your organization's communication requirements." },
+            { icon: "headset", title: "Technical Support", text: "Get assistance with service configuration and troubleshooting." },
+            { icon: "building", title: "Flexible Business Setup", text: "Discuss the appropriate configuration for your office, team size and calling requirements." },
           ]}
         />
       </Section>
-      <ContactCta text="Call our sales and support team about Link Glob packages and features for your business." />
+      <Section brand title="Designed for Different Business Needs">
+        <CardGrid
+          items={[
+            { icon: "store", title: "Small Businesses", text: "Establish a professional business calling setup without maintaining complex traditional telephone infrastructure." },
+            { icon: "chart", title: "Growing Companies", text: "Adapt your communication arrangements as your team and customer base expand." },
+            { icon: "users", title: "Multi-Department Organizations", text: "Configure supported call handling arrangements for sales, support, reception and other teams." },
+          ]}
+        />
+      </Section>
+      <Section title="How Business VoIP Works">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <Prose>
+            <p>
+              Business VoIP uses internet protocol networks to transmit voice calls rather than relying exclusively on
+              traditional telephone infrastructure.
+            </p>
+            <p>
+              With the appropriate SIP connectivity, network configuration and supported equipment, businesses can manage
+              voice communications through a flexible IP-based system.
+            </p>
+          </Prose>
+          <ForwardingMock />
+        </div>
+      </Section>
+      <Section title="Why Choose LinkGlob?">
+        <FeatureList
+          items={[
+            "Flexible call management.",
+            "Configurable call forwarding.",
+            "Business-oriented communication solutions.",
+            "Technical assistance.",
+            "Scalable service options.",
+          ]}
+        />
+      </Section>
+      <Faq
+        items={[
+          { q: "Can I configure call forwarding?", a: "Yes. Supported call forwarding options can be configured according to your business requirements." },
+          { q: "Can different departments receive calls?", a: "Department-based call handling can be discussed based on the available platform capabilities." },
+          { q: "Can I manage settings online?", a: "The available online account interface provides access to supported service settings." },
+          { q: "Can the service support multiple offices?", a: "Contact our team to discuss your network configuration and multi-location requirements." },
+          { q: "Is technical support available?", a: "Our technical support team is available 24/7 for service-related assistance." },
+        ]}
+      />
+      <ContactCta
+        title="Improve Your Business Communications with LinkGlob"
+        text={["Tell us about your business and the calling features you require. Our team will help you explore the appropriate solution."]}
+        cta="Get a Business VoIP Consultation"
+      />
     </>
   );
 }

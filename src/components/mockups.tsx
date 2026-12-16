@@ -1,4 +1,4 @@
-// Decorative product mockups for the home bento cards. Illustrative only, hidden from screen readers.
+// Decorative product mockups. Illustrative only, hidden from screen readers.
 // Motion classes (anim-*, flow-line) live in globals.css and switch off for reduced-motion users.
 import { Icon } from "./icons";
 
@@ -21,43 +21,6 @@ export function RoutesMock() {
   );
 }
 
-export function PortalMock() {
-  const cdrs = [
-    { dest: "+1 916 ••• ••••", dur: "04:12", route: "Premium", tone: "text-brand-600" },
-    { dest: "+44 20 •••• ••••", dur: "01:47", route: "Standard", tone: "text-info" },
-    { dest: "+1 212 ••• ••••", dur: "09:30", route: "Premium", tone: "text-brand-600" },
-    { dest: "+61 2 •••• ••••", dur: "02:05", route: "Standard", tone: "text-info" },
-  ];
-  return (
-    <div aria-hidden className="card p-5">
-      <div className="flex items-center justify-between">
-        <span className="font-semibold text-ink">Customer Portal</span>
-        <span className="flex items-center gap-1.5 text-xs font-medium text-success">
-          <span className="anim-ping size-1.5 rounded-full bg-success" /> Real-time
-        </span>
-      </div>
-      <div className="tile mt-4 flex items-center justify-between p-4">
-        <div>
-          <p className="text-xs text-muted">Prepaid balance</p>
-          <p className="mt-0.5 font-mono text-xl font-semibold text-ink">$ •,•••.••</p>
-        </div>
-        <span className="rounded-full bg-brand-600 px-3 py-1.5 text-xs font-medium text-on-brand">Top up via PayPal</span>
-      </div>
-      <p className="mt-5 text-xs font-medium text-muted">Live CDRs</p>
-      <div className="mt-2 space-y-2">
-        {cdrs.map((c, i) => (
-          <div key={c.dest} className="tile anim-row flex items-center gap-3 px-4 py-2.5 text-sm" style={{ animationDelay: `${i * 0.4}s` }}>
-            <Icon name="phone" className="size-3.5 text-brand-600" />
-            <span className="min-w-0 flex-1 truncate font-mono text-ink">{c.dest}</span>
-            <span className="font-mono text-xs text-muted">{c.dur}</span>
-            <span className={`w-16 text-right text-xs font-medium ${c.tone}`}>{c.route}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function ForwardingMock() {
   const targets = [
     { name: "Sales", status: "Available", dot: "bg-success" },
@@ -65,7 +28,7 @@ export function ForwardingMock() {
     { name: "Reception", status: "Available", dot: "bg-success" },
   ];
   return (
-    <div aria-hidden className="flex items-center gap-4">
+    <div aria-hidden className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <div className="tile flex items-center gap-3 px-4 py-3">
         <span className="anim-ring flex size-9 items-center justify-center rounded-full bg-brand-600 text-on-brand">
           <Icon name="phoneForward" className="anim-wiggle size-4" />
@@ -75,7 +38,7 @@ export function ForwardingMock() {
           <p className="whitespace-nowrap font-mono text-xs text-muted">+1 916 ••• ••••</p>
         </div>
       </div>
-      <div className="flow-line w-6 shrink-0" />
+      <div className="flow-line hidden w-6 shrink-0 sm:block" />
       <div className="min-w-0 flex-1 space-y-2">
         {targets.map((t, i) => (
           <div key={t.name} className="tile anim-pick flex items-center gap-3 px-3 py-2 text-sm" style={{ animationDelay: `${i * 2}s` }}>
@@ -97,19 +60,14 @@ export function ForwardingMock() {
 export function ResellerMock() {
   return (
     <div aria-hidden className="tile p-4 text-sm">
-      <div className="flex items-center justify-between">
-        <span className="font-semibold text-ink">Your Brand · Panel</span>
-        <span className="flex items-center gap-1.5 text-xs font-medium text-success">
-          <span className="anim-ping size-1.5 rounded-full bg-success" /> Live
-        </span>
-      </div>
+      <p className="flex items-center gap-2 font-semibold text-ink">
+        <Icon name="store" className="size-4 text-brand-600" /> Your Brand
+      </p>
       <div className="mt-3 space-y-2">
-        {["SIP Termination", "SIP Trunking", "Private label"].map((s, i) => (
+        {["SIP Termination", "SIP Trunking", "Voice Services"].map((s) => (
           <div key={s} className="flex items-center justify-between rounded-lg bg-brand-50/60 px-3 py-2">
             <span className="text-ink/80">{s}</span>
-            <span className="anim-toggle flex h-4 w-7 items-center justify-end rounded-full bg-brand-600 p-0.5" style={{ animationDelay: `${i * 0.5}s` }}>
-              <span className="size-3 rounded-full bg-surface" />
-            </span>
+            <Icon name="check" className="size-4 text-brand-600" />
           </div>
         ))}
       </div>
@@ -137,9 +95,32 @@ export function PbxMock() {
         <span className="anim-ring mx-auto flex size-9 items-center justify-center rounded-full">
           <Icon name="server" className="size-6 text-brand-600" />
         </span>
-        <p className="mt-1 font-semibold text-ink">Cloud PBX</p>
-        <p className="mt-1 text-[10px] font-medium text-success">Failover ready</p>
+        <p className="mt-1 font-semibold text-ink">IP-PBX</p>
       </div>
     </div>
+  );
+}
+
+/** IP-PBX architecture: devices -> IP-PBX -> outside networks. Real content, so it stays readable to screen readers. */
+export function PbxDiagram() {
+  const node = "tile flex items-center gap-3 px-4 py-3 text-sm font-medium text-ink";
+  const link = <div aria-hidden className="mx-auto h-6 w-0.5 rounded-full bg-brand-300" />;
+  return (
+    <figure className="card p-6">
+      <ul className="grid gap-2 sm:grid-cols-3">
+        {["IP phones", "Softphones", "SIP equipment"].map((d) => (
+          <li key={d} className={`${node} justify-center`}>{d}</li>
+        ))}
+      </ul>
+      {link}
+      <div className={`${node} justify-center`}>
+        <Icon name="server" className="size-5 text-brand-600" /> IP-PBX: extensions and call routing
+      </div>
+      {link}
+      <div className={`${node} justify-center`}>
+        <Icon name="globe" className="size-5 text-brand-600" /> External telephone networks
+      </div>
+      <figcaption className="mt-5 text-center text-sm text-muted">How calls move through an IP-PBX</figcaption>
+    </figure>
   );
 }

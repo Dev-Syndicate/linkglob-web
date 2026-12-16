@@ -2,7 +2,7 @@
 
 # Linkglob website (Next.js redesign)
 
-Redesign of https://www.linkglob.com/ for LinkGlob LLC (USA VoIP provider). All source copy, contact details, assets and known issues are in [CONTENT.md](CONTENT.md). Use it as the single source of truth for content.
+Redesign of https://www.linkglob.com/ for LinkGlob LLC (USA VoIP provider). All source copy, contact details, assets and known issues are in [CONTENT.md](CONTENT.md). Read its section 0 (client copy rules) before changing any copy; the approved page copy lives in the page files.
 
 ## Fixed sitemap: exactly 9 pages
 
@@ -23,7 +23,7 @@ The site has **only these 9 pages**. Do not add, remove or rename routes (no blo
 - "Services" and "Solutions" are nav dropdown groups only, not pages. There is no `/services` or `/solutions` index page.
 - Old `.html` URLs (pages 1-7) should 301-redirect to these routes (in `next.config.ts`).
 - Call Center / BPO was removed at the client's request: `SolCallcenter.html` and `/solutions/call-center` redirect to `/solutions/business-voip`.
-- Every page sets its own `metadata` title; the root layout adds the `%s | Linkglob` template.
+- Every page sets its own `metadata` title; the root layout adds the `%s | LinkGlob` template.
 
 ## Colors: single source of truth
 

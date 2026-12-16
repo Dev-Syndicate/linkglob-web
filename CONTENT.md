@@ -3,6 +3,18 @@
 Scraped from https://www.linkglob.com/ on 2026-12-08. All 8 pages on the site are below.
 Copy is **verbatim** from the live site (typos and odd wording included) so nothing is lost; see "Copy issues" at the end before reusing it.
 
+> **Page copy was replaced on 2026-12-16 with the client's approved rewrite of all 9 pages. The approved copy lives in the page files (`src/app/**/page.tsx`).**
+> Sections 3, 4, 6 and 7 below are the old site, kept as a record only. Do not reuse their wording. Contact details and FCC identifiers in section 1 are current.
+
+## 0. Client copy rules (December 2026)
+
+- Brand is **LinkGlob** everywhere; the legal entity is **LinkGlob LLC**. Never "Link Glob" or "Linkglob".
+- Retired claims, do not bring back: "90%+ CLI routes", "never drop your calls", "goes live instantly", "lowest possible rates", residential service, PayPal as the named payment method, comparisons with Avaya / Cisco / Microsoft.
+- No statistics unless the client can substantiate them.
+- **Verify before publishing:** exact FCC registration status, filing obligations and any STIR/SHAKEN statement (check official FCC records). The site shows the identifiers only.
+- **Needs the client's technical team to confirm first:** geographic redundancy, failover, recording, conferencing, CRM integration, encryption, high availability, automated billing, customer provisioning, white-label dashboards, APIs.
+- Product screenshots must come from the actual platform. Still to come from the client: reseller dashboard, softphone (desktop and mobile), extension management, and the facts for a deployment options comparison.
+
 ---
 
 ## 1. Company info

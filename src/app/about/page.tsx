@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Compliance, ContactCta, PageHero, Prose, Section } from "@/components/blocks";
+import { CardGrid, Compliance, ContactCta, PageHero, Prose, Section } from "@/components/blocks";
+import { AboutVisual } from "@/components/hero-visuals";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Link Glob offers IP and TDM interconnect and international voice termination for carriers and service providers.",
+  description: "LinkGlob LLC is a US-based telecommunications company providing wholesale voice termination, SIP connectivity, reseller and business communication services.",
 };
 
 export default function Page() {
@@ -11,33 +12,52 @@ export default function Page() {
     <>
       <PageHero
         icon="building"
-        title="The carrier you've been looking for"
-        intro="Link Glob offers unmatched expertise in IP and TDM interconnect for high-quality worldwide voice service."
+        visual={<AboutVisual />}
+        title="About LinkGlob"
+        subtitle="Connecting Businesses Through Reliable Voice Solutions"
+        intro={[
+          "LinkGlob LLC is a US-based telecommunications company providing wholesale voice termination, SIP connectivity, reseller solutions and business communication services.",
+          "We work with carriers, telecommunications operators, VoIP service providers, resellers and businesses seeking flexible voice connectivity and dependable technical support.",
+        ]}
       />
-      <Section>
+      <Section title="What We Do" intro="Our services are designed to support different stages of the voice communications ecosystem.">
+        <CardGrid
+          items={[
+            { icon: "globe", title: "Wholesale Voice Termination", text: "We provide international A-Z voice termination options for carriers and service providers looking to extend their network reach." },
+            { icon: "route", title: "SIP Connectivity", text: "Our SIP-based solutions help businesses and service providers connect voice infrastructure through IP networks." },
+            { icon: "store", title: "Reseller Solutions", text: "We support businesses interested in offering VoIP services under their own brand." },
+            { icon: "phone", title: "Business Communications", text: "Our business VoIP and IP-PBX solutions help organizations manage their calling requirements and internal communications." },
+          ]}
+        />
+      </Section>
+      <Section brand title="Our Approach">
+        <CardGrid
+          items={[
+            { icon: "shield", title: "Quality-Focused Operations", text: "We focus on route availability, call quality monitoring and practical technical support." },
+            { icon: "wallet", title: "Flexible Commercial Models", text: "Our prepaid service model provides flexibility without traditional minimum traffic commitments, subject to applicable service terms." },
+            { icon: "headset", title: "Technical Support", text: "Our team assists customers with account setup, SIP interconnection, route testing and technical troubleshooting." },
+            { icon: "chart", title: "Customer Visibility", text: "Our customer portal provides access to account information, call detail records and failed call logs." },
+          ]}
+        />
+      </Section>
+      <Section title="Our Commitment">
         <Prose>
           <p>
-            We provide international voice termination to carriers and service providers who need broad coverage and
-            minimal variation in quality metrics.
+            We aim to build long-term business relationships through transparent communication, responsive technical
+            support and voice solutions that adapt to changing customer requirements.
           </p>
           <p>
-            Link Glob also has a retail service that offers both residential and business customers wholesale prices. If
-            you&apos;re looking to optimize your costs while achieving superior route reliability, Link Glob is the
-            carrier you&apos;ve been looking for.
-          </p>
-          <p>
-            We build on the efficiency of our direct IP routes, known for their stability, rates and voice quality, and
-            supplement them with select providers to expand code coverage and improve stability.
-          </p>
-          <p>
-            Link Glob uses up-to-date technology to meet customer requirements for high-quality voice termination. Our
-            network runs on routing equipment with real-time IP quality monitoring, selecting the best-quality route for
-            every call.
+            Whether you are expanding a telecommunications network, building a VoIP reseller business or improving your
+            company&apos;s communications, LinkGlob is ready to discuss your requirements.
           </p>
         </Prose>
       </Section>
       <Compliance />
-      <ContactCta text="Want to know how our routes can work for your business?" />
+      <ContactCta
+        title="Let's Connect"
+        text={["Tell us about your business and voice connectivity requirements."]}
+        cta="Contact LinkGlob"
+      />
     </>
   );
 }

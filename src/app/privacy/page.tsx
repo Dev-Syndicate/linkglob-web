@@ -1,87 +1,143 @@
 import type { Metadata } from "next";
-import { PageHero, Prose, Section } from "@/components/blocks";
-import { contact, tel } from "@/lib/site";
+import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How LinkGlob LLC collects, uses and protects personal information.",
+  description: "How LinkGlob LLC collects, uses, discloses and protects personal information.",
 };
 
-const h2 = "pt-6 text-2xl font-semibold tracking-tight text-ink";
-const list = "list-disc space-y-2 pl-6";
+const item = (name: string, text: string) => <><strong className="text-ink">{name}:</strong> {text}</>;
 
-// Template copy based on how this site and service work today; have it reviewed by the client's legal counsel before launch.
+const sections: LegalSection[] = [
+  {
+    title: "Information We Collect",
+    body: [
+      "We may collect the following categories of information:",
+      [
+        item("Contact Information", "Information submitted through our contact forms, email or telephone communications, including your name, company name, business email address, phone number and enquiry details."),
+        item("Business and Account Information", "Information required to establish and manage customer accounts, including company details, billing contacts, technical contacts and account configuration information."),
+        item("Technical Information", "Information required to provide and maintain our services, which may include IP addresses, SIP configuration information, network information and technical logs."),
+        item("Telecommunications Records", "Information generated through service usage, including call detail records (CDRs), call routing information, account activity and service usage records."),
+        item("Payment Information", "Information relating to account funding and payment transactions. Where payments are processed by third-party payment providers, their own privacy policies also apply."),
+      ],
+    ],
+  },
+  {
+    title: "How We Use Information",
+    body: [
+      "We use collected information to:",
+      [
+        "Respond to customer enquiries.",
+        "Provide quotations and service information.",
+        "Create and manage customer accounts.",
+        "Configure and support telecommunications services.",
+        "Monitor network performance and service activity.",
+        "Process payments and maintain account balances.",
+        "Investigate technical issues.",
+        "Prevent fraud and unauthorized activity.",
+        "Meet applicable legal and regulatory requirements.",
+        "Protect our business, customers and network infrastructure.",
+      ],
+    ],
+  },
+  {
+    title: "Sharing of Information",
+    body: [
+      "We do not sell personal information.",
+      "We may share information with service providers and other parties when reasonably necessary to operate our business and provide services.",
+      "These parties may include:",
+      [
+        "Telecommunications carriers and interconnection partners.",
+        "Payment processing providers.",
+        "Website hosting and infrastructure providers.",
+        "Technical service providers.",
+        "Professional advisers.",
+        "Government authorities where disclosure is legally required.",
+      ],
+      "Information shared with telecommunications partners may be necessary to route and complete customer calls.",
+    ],
+  },
+  {
+    title: "Website Cookies and Tracking",
+    body: [
+      "Our website's use of cookies and similar technologies depends on the services and technologies implemented on the website.",
+      // The client's draft asks for this section to say accurately what the site uses. Update it if analytics or ads are ever added.
+      "This website does not currently use analytics, advertising or other tracking technologies.",
+      "Please contact us if you have questions about website data collection.",
+    ],
+  },
+  {
+    title: "Data Retention",
+    body: [
+      "We retain information for as long as reasonably necessary to:",
+      [
+        "Provide contracted services.",
+        "Maintain customer accounts.",
+        "Complete billing and financial records.",
+        "Meet applicable legal and regulatory obligations.",
+        "Resolve disputes.",
+        "Protect our business and network operations.",
+      ],
+      "Specific retention periods may differ depending on the category of information and applicable legal requirements.",
+    ],
+  },
+  {
+    title: "Information Security",
+    body: [
+      "We use reasonable administrative, technical and organizational measures designed to protect information against unauthorized access, loss, misuse or disclosure.",
+      "However, no electronic transmission or storage system can be guaranteed to be completely secure.",
+    ],
+  },
+  {
+    title: "Your Privacy Rights",
+    body: [
+      "Depending on your location and applicable law, you may have rights to:",
+      [
+        "Request access to personal information.",
+        "Request correction of inaccurate information.",
+        "Request deletion of eligible personal information.",
+        "Object to certain processing activities.",
+        "Request information about how personal information is used or shared.",
+      ],
+      "Certain information may need to be retained to satisfy legal, regulatory, accounting or contractual obligations.",
+    ],
+  },
+  {
+    title: "California Privacy Rights",
+    body: [
+      "California residents may have additional rights under applicable California privacy laws, including the California Consumer Privacy Act, as amended.",
+      "Where applicable, eligible individuals may submit requests to exercise their privacy rights.",
+    ],
+  },
+  {
+    title: "Third-Party Websites and Services",
+    body: [
+      "Our website or services may reference or use third-party platforms.",
+      "We are not responsible for the independent privacy practices of third-party websites or services. Users should review the relevant third-party privacy policies.",
+    ],
+  },
+  {
+    title: "Changes to This Policy",
+    body: [
+      "We may update this Privacy Policy periodically to reflect changes in our business, website technologies or legal requirements.",
+      "The effective date at the top of this page indicates when the policy was last updated.",
+    ],
+  },
+];
+
 export default function Page() {
   return (
-    <>
-      <PageHero icon="shield" title="Privacy Policy" intro="Effective December 8, 2026. How LinkGlob LLC handles your information." />
-      <Section>
-        <Prose>
-          <p>
-            {contact.company} (&quot;Link Glob&quot;, &quot;we&quot;, &quot;us&quot;) provides wholesale VoIP termination,
-            reseller services and business communication solutions. This policy explains what personal information we
-            collect, why we collect it and the choices you have.
-          </p>
-
-          <h2 className={h2}>Information we collect</h2>
-          <ul className={list}>
-            <li><strong className="text-ink">Contact details</strong> you send us by email, phone or our contact form, such as your name, company, phone number, email address and message.</li>
-            <li><strong className="text-ink">Account information</strong> needed to set up an interconnection or test account, such as company details, technical contacts and IP addresses.</li>
-            <li><strong className="text-ink">Service records</strong> created when you use our network, such as call detail records (CDRs), routing data and balance history.</li>
-            <li><strong className="text-ink">Payment information</strong> for prepaid top-ups. Payments are processed by PayPal; we do not receive or store your full card or bank details.</li>
-          </ul>
-
-          <h2 className={h2}>How we use it</h2>
-          <ul className={list}>
-            <li>To answer enquiries and provide quotes.</li>
-            <li>To set up, operate, monitor and support your services.</li>
-            <li>To bill your account and manage your prepaid balance.</li>
-            <li>To prevent fraud, protect our network and meet legal and regulatory obligations.</li>
-          </ul>
-          <p>We do not sell your personal information.</p>
-
-          <h2 className={h2}>Our website</h2>
-          <p>
-            This website does not use advertising or analytics cookies. The contact form opens your own email app with
-            your message filled in; nothing is stored by the website itself. Our hosting provider may keep standard
-            server logs (such as IP address and browser type) for security and reliability.
-          </p>
-
-          <h2 className={h2}>Sharing</h2>
-          <p>We share information only when needed to run our services:</p>
-          <ul className={list}>
-            <li>With carriers and interconnect partners, to route and complete your calls.</li>
-            <li>With service providers such as PayPal and our hosting provider, under their own privacy terms.</li>
-            <li>With authorities when required by law or to protect our rights and users.</li>
-          </ul>
-
-          <h2 className={h2}>Retention and security</h2>
-          <p>
-            We keep information for as long as your account is active and as long as needed afterwards for billing,
-            legal and regulatory purposes. We use reasonable technical and organisational measures to protect it, but
-            no system is completely secure.
-          </p>
-
-          <h2 className={h2}>Your choices and rights</h2>
-          <p>
-            You can ask us to access, correct or delete your personal information, subject to legal record-keeping
-            requirements. California residents may have additional rights under the California Consumer Privacy Act
-            (CCPA). We will not discriminate against you for using these rights.
-          </p>
-
-          <h2 className={h2}>Changes to this policy</h2>
-          <p>We may update this policy from time to time. The effective date at the top shows when it last changed.</p>
-
-          <h2 className={h2}>Contact us</h2>
-          <p>
-            {contact.company}, {contact.address}
-            <br />
-            Phone: <a href={tel(contact.phone)} className="text-brand-600 hover:underline">{contact.phone}</a>
-            <br />
-            Email: <a href={`mailto:${contact.emails[0].address}`} className="text-brand-600 hover:underline">{contact.emails[0].address}</a>
-          </p>
-        </Prose>
-      </Section>
-    </>
+    <LegalPage
+      icon="shield"
+      title="Privacy Policy"
+      effective="December 15, 2026"
+      intro={[
+        "LinkGlob LLC (\"LinkGlob,\" \"we,\" \"our\" or \"us\") respects your privacy and is committed to protecting the personal information you share with us.",
+        "This Privacy Policy explains how we collect, use, disclose and protect information when you visit our website or use our telecommunications services.",
+      ]}
+      sections={sections}
+      contactTitle="Contact Us"
+      contactIntro="For privacy-related enquiries or requests, contact:"
+    />
   );
 }

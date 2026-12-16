@@ -31,10 +31,25 @@ const paths = {
   shield: "M12 3.2 6.2 5.4A1.8 1.8 0 0 0 5 7.1V12c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V7.1a1.8 1.8 0 0 0-1.2-1.7L12 3.2Zm-3 9 2 2 4-4",
   route: `${circle(6, 18.5, 2)}${circle(18, 5.5, 2)}M8 18.5h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16`,
   wallet: `${rr(3, 6.5, 18, 13.5, 3)}M17 6.5V5a1.5 1.5 0 0 0-1.9-1.4L5.5 6.3M21 11h-3.5a2 2 0 0 0 0 4H21`,
+  monitor: `${rr(3, 4, 18, 12.5, 2.5)}M12 16.5V20M8.5 20h7`,
+  mobile: `${rr(6.5, 2.5, 11, 19, 2.5)}M11 18.5h2`,
+  mic: `${rr(9, 3, 6, 11, 3)}M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3`,
+  keypad: [5.5, 12, 18.5].flatMap((y) => [5.5, 12, 18.5].map((x) => circle(x, y, 0.8))).join(""),
+  pause: "M9 6v12M15 6v12",
+  transfer: "M4 8.5h15.5L16 5M20 15.5H4.5L8 19",
+  hangUp: "M3 14c0-5.5 18-5.5 18 0v1.6a1.5 1.5 0 0 1-1.8 1.5l-2.5-.5a1.5 1.5 0 0 1-1.2-1.5v-1.8c-2.3-.7-4.7-.7-7 0v1.8a1.5 1.5 0 0 1-1.2 1.5l-2.5.5A1.5 1.5 0 0 1 3 15.6Z",
   users: `${circle(9, 8, 3.5)}M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M21 20a5.5 5.5 0 0 0-3.5-5.1`,
 };
 
 export type IconName = keyof typeof paths;
+
+/** Icon for use inside an SVG drawing, centred on x/y. Set the color with a stroke-* class. */
+export function Glyph({ name, x, y, size, className }: { name: IconName; x: number; y: number; size: number; className: string }) {
+  const s = size / 24;
+  return (
+    <path d={paths[name]} transform={`translate(${x - size / 2} ${y - size / 2}) scale(${s})`} fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className} />
+  );
+}
 
 export function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {
   return (

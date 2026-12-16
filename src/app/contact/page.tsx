@@ -1,42 +1,71 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero, Section } from "@/components/blocks";
-import { contact, tel } from "@/lib/site";
-import { ContactForm } from "./ContactForm";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import heroImage from "../../../public/contact-hero.webp";
+import { contact, services, solutions, tel } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact LinkGlob LLC in Folsom, CA: sales, technical (NOC) and billing.",
+  description: "Contact LinkGlob LLC in Folsom, CA for wholesale voice termination, reseller partnerships, business VoIP, technical support and billing.",
 };
+
+const departments = [
+  { title: "Sales Enquiries", email: contact.sales, text: "For wholesale rates, route testing, reseller partnerships and new service enquiries." },
+  { title: "Technical Support", email: contact.support, text: "For SIP interconnection, routing issues and technical assistance." },
+  { title: "Billing Support", email: contact.billing, text: "For prepaid balances, account funding and billing enquiries." },
+];
+
+const link = "text-brand-600 hover:underline";
 
 export default function Page() {
   return (
     <>
-      <PageHero icon="mail" title={`${contact.company}`} intro="Write to us or call us today. We will be in touch soon." />
+      <PageHero
+        icon="mail"
+        visual={<Image src={heroImage} alt="" loading="eager" sizes="(min-width: 64rem) 400px, 288px" className="anim-float mx-auto h-auto w-72 lg:w-[25rem]" />}
+        title="Contact LinkGlob"
+        subtitle="Let's Discuss Your Voice Communication Requirements"
+        intro={[
+          "Looking for wholesale voice termination, SIP connectivity, reseller opportunities or business VoIP solutions?",
+          "Our team is ready to understand your requirements and help you explore the available options.",
+          "Contact the appropriate department below or submit an enquiry using our contact form.",
+        ]}
+      />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid items-start gap-12 lg:grid-cols-2">
           <div className="card space-y-8 p-8">
-            <div>
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">Office</h2>
-              <address className="mt-2 text-lg not-italic text-ink">{contact.address}</address>
-            </div>
-            <dl className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm font-semibold uppercase tracking-wider text-muted">Telephone</dt>
-                <dd className="mt-1 text-lg"><a href={tel(contact.phone)} className="text-brand-600 hover:underline">{contact.phone}</a></dd>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">Our Contact Information</h2>
+            <address className="text-lg not-italic">
+              <span className="font-semibold text-ink">{contact.company}</span>
+              {[...contact.address, "United States"].map((l) => <span key={l} className="block">{l}</span>)}
+              <span className="mt-4 block">Telephone: <a href={tel(contact.phone)} className={link}>{contact.phone}</a></span>
+              <span className="block">Fax: {contact.fax}</span>
+            </address>
+            {departments.map((d) => (
+              <div key={d.email}>
+                <h3 className="text-lg font-semibold text-ink">{d.title}</h3>
+                <a href={`mailto:${d.email}`} className={`mt-1 inline-block text-lg ${link}`}>{d.email}</a>
+                <p className="mt-1">{d.text}</p>
               </div>
-              <div>
-                <dt className="text-sm font-semibold uppercase tracking-wider text-muted">Fax</dt>
-                <dd className="mt-1 text-lg text-ink">{contact.fax}</dd>
-              </div>
-              {contact.emails.map((e) => (
-                <div key={e.address}>
-                  <dt className="text-sm font-semibold uppercase tracking-wider text-muted">{e.label}</dt>
-                  <dd className="mt-1 text-lg"><a href={`mailto:${e.address}`} className="text-brand-600 hover:underline">{e.address}</a></dd>
-                </div>
-              ))}
-            </dl>
+            ))}
           </div>
-          <ContactForm to={contact.emails[0].address} />
+          <EnquiryForm
+            to={contact.sales}
+            title="Send Us an Enquiry"
+            intro="Tell us a little about your business and the service you are interested in. Our team will review your request and respond using your preferred contact method."
+            subject="Website enquiry"
+            submit="Submit Your Enquiry"
+            fields={[
+              { label: "Name", autoComplete: "name", required: true },
+              { label: "Company name", autoComplete: "organization" },
+              { label: "Email", type: "email", autoComplete: "email", required: true },
+              { label: "Phone", type: "tel", autoComplete: "tel", required: true },
+              { label: "Service of interest", options: [...services, ...solutions].map((s) => s.label), required: true },
+              { label: "Preferred contact method", options: ["Email", "Phone"], required: true },
+              { label: "Message", type: "textarea", required: true },
+            ]}
+          />
         </div>
       </Section>
     </>

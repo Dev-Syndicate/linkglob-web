@@ -1,0 +1,84 @@
+"use client";
+
+import { useState } from "react";
+
+type Field = {
+  /** also the line label in the email */
+  label: string;
+  type?: "text" | "email" | "tel" | "textarea";
+  /** renders a dropdown */
+  options?: string[];
+  required?: boolean;
+  autoComplete?: string;
+};
+
+const input = "mt-1 w-full rounded-lg border border-brand-100 bg-surface px-4 py-2.5 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100";
+
+function Control({ label, type = "text", options, required, autoComplete }: Field) {
+  if (options)
+    return (
+      <select name={label} required={required} defaultValue="" className={input}>
+        <option value="" disabled hidden>Select an option</option>
+        {options.map((o) => <option key={o}>{o}</option>)}
+      </select>
+    );
+  // maxLength: mail apps drop or cut very long mailto links
+  if (type === "textarea") return <textarea name={label} required={required} rows={5} maxLength={1000} className={input} />;
+  return (
+    <input
+      name={label}
+      type={type}
+      required={required}
+      maxLength={150}
+      autoComplete={autoComplete}
+      {...(type === "tel" && { pattern: "[+0-9 ()\\-]{7,20}", title: "Enter a valid phone number" })}
+      className={input}
+    />
+  );
+}
+
+// shortcut: opens the visitor's mail client (no backend, so nothing is lost silently); swap for a server action + email provider when the client picks one.
+export function EnquiryForm({ to, title, intro, subject, submit, fields }: {
+  to: string;
+  title: string;
+  intro?: string;
+  /** email subject line */
+  subject: string;
+  submit: string;
+  fields: Field[];
+}) {
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const body = fields.map(({ label }) => `${label}: ${f.get(label) ?? ""}`).join("\n");
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
+  return (
+    <form onSubmit={onSubmit} onReset={() => setSent(false)} className="card p-8">
+      <h2 className="text-2xl font-semibold tracking-tight text-ink">{title}</h2>
+      {intro && <p className="mt-3">{intro}</p>}
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        {fields.map((f) => (
+          <label key={f.label} className={`block text-sm font-medium text-ink ${f.type === "textarea" || f.options ? "sm:col-span-2" : ""}`}>
+            {f.label}
+            {!f.required && <span className="font-normal text-muted"> (optional)</span>}
+            <Control {...f} />
+          </label>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button type="submit" className="rounded-full bg-brand-600 px-6 py-3 font-medium text-on-brand shadow-lg shadow-brand-600/25 hover:bg-brand-700">{submit}</button>
+        <button type="reset" className="rounded-full border border-brand-200 bg-surface px-6 py-3 font-medium text-ink hover:bg-brand-50">Reset</button>
+      </div>
+      {sent && (
+        <p role="status" className="mt-5 rounded-lg bg-brand-50 p-4 text-sm text-brand-700">
+          Your email app should now open with your message. Send it there and we will be in touch soon.
+        </p>
+      )}
+    </form>
+  );
+}

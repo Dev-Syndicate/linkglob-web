@@ -5,8 +5,8 @@ import { contact, registrations, services, solutions, tel } from "@/lib/site";
 
 const company = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About us" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 const columns = [
@@ -15,7 +15,12 @@ const columns = [
   { title: "Solutions", links: solutions },
 ];
 
-const sales = contact.emails[0].address;
+const { sales } = contact;
+const emails = [
+  { label: "Sales", address: sales },
+  { label: "Technical Support", address: contact.support },
+  { label: "Billing", address: contact.billing },
+];
 
 export function Footer() {
   return (
@@ -25,7 +30,7 @@ export function Footer() {
           <div>
             <Image src="/linkglob-full.png" alt="LinkGlob: Connect, Communicate, Grow" width={1075} height={603} sizes="200px" className="h-28 w-auto" />
             <p className="mt-4 max-w-72 text-sm leading-relaxed text-pretty">
-              Premium voice routes and VoIP solutions for carriers, resellers and businesses worldwide.
+              Global voice termination and business communication solutions for carriers, resellers and businesses.
             </p>
             <div className="mt-5 flex gap-2">
               <a href={tel(contact.phone)} aria-label={`Call ${contact.phone}`} className="tile flex size-9 items-center justify-center rounded-full! text-brand-600 hover:text-brand-700">
@@ -52,13 +57,20 @@ export function Footer() {
           ))}
 
           <div className="sm:col-span-2 lg:col-span-1">
-            <p className="text-lg font-semibold text-ink">Talk to sales</p>
-            <p className="mt-4 text-sm">
-              {contact.address}. Call <a href={tel(contact.phone)} className="text-brand-600 hover:underline">{contact.phone}</a>.
-            </p>
-            <p className="mt-2 text-sm">
-              <a href={`mailto:${sales}`} className="text-brand-600 hover:underline">{sales}</a>
-            </p>
+            <p className="text-lg font-semibold text-ink">Contact Information</p>
+            <address className="mt-4 text-sm leading-relaxed not-italic">
+              {contact.company}
+              <br />
+              {contact.address[0]}
+              <br />
+              {contact.address[1]}, USA
+            </address>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>Phone: <a href={tel(contact.phone)} className="text-brand-600 hover:underline">{contact.phone}</a></li>
+              {emails.map((e) => (
+                <li key={e.address}>{e.label}: <a href={`mailto:${e.address}`} className="text-brand-600 hover:underline">{e.address}</a></li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -70,11 +82,6 @@ export function Footer() {
             </p>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {contact.emails.map((e) => (
-              <li key={e.address}>
-                <a href={`mailto:${e.address}`} className="hover:text-brand-600">{e.label}</a>
-              </li>
-            ))}
             <li><Link href="/privacy" className="hover:text-brand-600">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-brand-600">Terms &amp; Conditions</Link></li>
           </ul>
