@@ -16,7 +16,7 @@
   /* Text */
   --color-ink: #10131a; /* headings, strong text (logo wordmark black) */
   --color-body: #4b5563; /* paragraphs */
-  --color-muted: #8591a0; /* labels, secondary text */
+  --color-muted: #5f6b7a; /* labels, secondary text (4.5:1 or better on light surfaces) */
   --color-on-brand: #ffffff; /* text on brand-colored backgrounds */
 
   /* Surfaces & lines */

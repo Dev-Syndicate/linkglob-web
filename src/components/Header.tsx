@@ -12,7 +12,7 @@ import { Icon, type IconName } from "./icons";
 // new link on navigation. The before/after squares are inverted corners (radial-gradient
 // cut-outs) that flare it into the border; they overlap the tab by 1px so no hairline seam shows.
 const tab =
-  "pointer-events-none absolute top-2 bottom-0 left-0 rounded-t-2xl bg-linear-to-b from-brand-500 to-brand-600 opacity-0 in-data-top:opacity-0! " +
+  "pointer-events-none absolute top-2 bottom-0 left-0 rounded-t-2xl bg-brand-600 opacity-0 in-data-top:opacity-0! " +
   "transition-[translate,width,opacity] duration-300 ease-out motion-reduce:transition-none " +
   "before:absolute before:bottom-0 before:-left-[15px] before:size-4 before:bg-[radial-gradient(circle_at_0_0,transparent_15.5px,var(--color-brand-600)_16px)] " +
   "after:absolute after:bottom-0 after:-right-[15px] after:size-4 after:bg-[radial-gradient(circle_at_100%_0,transparent_15.5px,var(--color-brand-600)_16px)]";

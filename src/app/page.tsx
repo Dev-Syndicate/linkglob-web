@@ -19,7 +19,7 @@ const keyBenefits = [
 const benefits: CardItem[] = [
   { icon: "globe", title: "Global A-Z Coverage", text: "Voice termination across supported international destinations." },
   { icon: "route", title: "CLI Route Options", text: "Access CLI-enabled routes where available and permitted." },
-  { icon: "clock", title: "24/7 Technical Support", text: "Technical assistance for interconnection and service issues." },
+  { icon: "clock", title: "24/7 Dedicated Technical Support", text: "Technical assistance for interconnection and service issues." },
   { icon: "chart", title: "Real-Time Visibility", text: "Monitor call detail records and failed call logs through the customer portal." },
 ];
 

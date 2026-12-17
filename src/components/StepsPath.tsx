@@ -49,7 +49,7 @@ export function StepsPath({ steps }: { steps: Step[] }) {
               <span aria-hidden className="anim-float pointer-events-none absolute -top-8 left-full -ml-4 hidden text-9xl leading-none font-bold text-on-brand/10 lg:block" style={{ animationDelay: `${i * -2}s` }}>{i + 1}</span>
               <p className="mb-1 text-sm font-medium text-brand-600 lg:hidden">Step {i + 1}</p>
               <h3 className="text-xl font-semibold text-ink lg:text-on-brand">{s.title}</h3>
-              <p className="mt-2 lg:text-on-brand/80">{s.text}</p>
+              <p className="mt-2 lg:text-on-brand">{s.text}</p>
             </div>
           </li>
         ))}

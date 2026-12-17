@@ -97,7 +97,7 @@ export function Section({
       {art}
       <div className={`relative mx-auto max-w-6xl px-6 ${brand ? "py-20" : "py-14"}`}>
         {title && <h2 className={`text-3xl font-semibold tracking-tight ${brand ? "text-on-brand" : "text-ink"}`}>{title}</h2>}
-        {intro && <p className={`mt-3 max-w-2xl text-lg ${brand ? "text-on-brand/80" : ""}`}>{intro}</p>}
+        {intro && <p className={`mt-3 max-w-2xl text-lg ${brand ? "text-on-brand" : ""}`}>{intro}</p>}
         {(title || intro) && <div className="mb-10" />}
         {children}
       </div>
@@ -261,7 +261,7 @@ export function ContactCta({ title, text, cta, href = "/contact" }: { title: str
 
           <div className="relative max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-            <div className="mt-4 space-y-3 text-on-brand/80">
+            <div className="mt-4 space-y-3 text-on-brand">
               {text.map((p) => <p key={p}>{p}</p>)}
               <p>
                 Call: <a href={tel(contact.phone)} className="font-medium text-on-brand underline-offset-4 hover:underline">{contact.phone}</a>

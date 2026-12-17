@@ -58,9 +58,10 @@ export default function Page() {
             submit="Submit Your Enquiry"
             fields={[
               { label: "Name", autoComplete: "name", required: true },
-              { label: "Company name", autoComplete: "organization" },
+              { label: "Company name", autoComplete: "organization", required: true },
               { label: "Email", type: "email", autoComplete: "email", required: true },
               { label: "Phone", type: "tel", autoComplete: "tel", required: true },
+              { label: "Country", autoComplete: "country-name", required: true, wide: true },
               { label: "Service of interest", options: [...services, ...solutions].map((s) => s.label), required: true },
               { label: "Preferred contact method", options: ["Email", "Phone"], required: true },
               { label: "Message", type: "textarea", required: true },

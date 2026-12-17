@@ -15,7 +15,7 @@ export default function Page() {
         icon="globe"
         visual={<WholesaleVisual />}
         title="Wholesale VoIP Termination"
-        subtitle="Global A-Z Voice Termination for Carriers, Operators and VoIP Providers"
+        subtitle="Global A-Z VoIP Termination for Carriers, Operators and Service Providers"
         intro={[
           "Expand your voice network with LinkGlob's wholesale VoIP termination services.",
           "We provide international A-Z voice termination options for telecommunications carriers, VoIP service providers and resellers looking for flexible routing, competitive wholesale pricing and responsive technical support.",

@@ -37,6 +37,14 @@ export default function Page() {
           ]}
         />
       </Section>
+      <Section title="Services You Can Offer" intro="Subject to availability and approval as part of your agreed reseller package.">
+        <CardGrid
+          items={[
+            { icon: "globe", title: "SIP Termination", text: "Carry your customers' outbound calls over SIP to supported destinations through LinkGlob's wholesale voice routes." },
+            { icon: "server", title: "SIP Trunking", text: "Connect your customers' phone systems to external telephone networks over an IP connection instead of traditional phone lines." },
+          ]}
+        />
+      </Section>
       <Section title="Who Can Join?" intro="Our reseller programme may be suitable for:">
         <FeatureList
           items={[
