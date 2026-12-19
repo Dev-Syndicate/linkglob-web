@@ -70,17 +70,18 @@ export default function Page() {
           ]}
         />
       </Section>
-      <Section title="Why Choose LinkGlob?">
-        <FeatureList
-          items={[
-            "Flexible call management.",
-            "Configurable call forwarding.",
-            "Business-oriented communication solutions.",
-            "Technical assistance.",
-            "Scalable service options.",
-          ]}
-        />
-      </Section>
+      <FeatureList
+        icon="phoneForward"
+        title="Why Choose LinkGlob?"
+        cta={{ label: "Request a Business VoIP Consultation", href: "/contact" }}
+        items={[
+          "Flexible call management.",
+          "Configurable call forwarding.",
+          "Business-oriented communication solutions.",
+          "Technical assistance.",
+          "Scalable service options.",
+        ]}
+      />
       <Faq
         items={[
           { q: "Can I configure call forwarding?", a: "Yes. Supported call forwarding options can be configured according to your business requirements." },

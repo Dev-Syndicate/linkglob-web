@@ -90,18 +90,20 @@ export default function Page() {
           ]}
         />
       </Section>
-      <Section title="Who Can Join?" intro="Our reseller programme may be suitable for:">
-        <FeatureList
-          items={[
-            "Telecommunications entrepreneurs.",
-            "Existing VoIP service providers.",
-            "IT and communications companies.",
-            "SIP trunking resellers.",
-            "Regional telecommunications operators.",
-            "Businesses expanding into voice services.",
-          ]}
-        />
-      </Section>
+      <FeatureList
+        icon="users"
+        title="Who Can Join?"
+        intro="Our reseller programme may suit:"
+        cta={{ label: "Become a LinkGlob Reseller", href: "#enquiry" }}
+        items={[
+          "Telecommunications entrepreneurs.",
+          "Existing VoIP service providers.",
+          "IT and communications companies.",
+          "SIP trunking resellers.",
+          "Regional telecommunications operators.",
+          "Businesses expanding into voice services.",
+        ]}
+      />
       <Section brand title="How the Reseller Programme Works">
         <StepCards
           steps={[

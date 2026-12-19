@@ -79,18 +79,19 @@ export default function Page() {
           <PbxMock />
         </div>
       </Section>
-      <Section title="Why Consider an IP-PBX?">
-        <FeatureList
-          items={[
-            "Centralized call management.",
-            "Flexible extension configuration.",
-            "IP-based connectivity.",
-            "Support for multi-location communication designs.",
-            "Potential to simplify traditional telephone infrastructure.",
-            "Deployment flexibility.",
-          ]}
-        />
-      </Section>
+      <FeatureList
+        icon="server"
+        title="Why Consider an IP-PBX?"
+        cta={{ label: "Request an IP-PBX Consultation", href: "/contact" }}
+        items={[
+          "Centralized call management.",
+          "Flexible extension configuration.",
+          "IP-based connectivity.",
+          "Support for multi-location communication designs.",
+          "Potential to simplify traditional telephone infrastructure.",
+          "Deployment flexibility.",
+        ]}
+      />
       <ContactCta
         title="Plan Your IP-PBX Deployment"
         text={[

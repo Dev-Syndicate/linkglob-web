@@ -132,39 +132,41 @@ export function CardGrid({ items }: { items: CardItem[] }) {
   );
 }
 
-/** Standard vs Premium table (home and wholesale). Rows without a difference span both columns. */
+/** Standard vs Premium (home and wholesale): two contrasting panels for the difference, one row for what both share. */
 export function RouteComparison() {
-  const cell = "p-3 text-left align-top sm:px-6 sm:py-4";
   const shared = [
-    ["CLI", "Both: CLI-enabled options where available and permitted"],
-    ["Pricing", "Both: quoted per destination, based on your traffic profile"],
-    ["Testing", "Both: recommended before production deployment"],
-  ];
+    { icon: "phone", title: "CLI options", text: "CLI-enabled routes where available and permitted." },
+    { icon: "wallet", title: "Pricing per destination", text: "Quoted on your destinations and traffic profile." },
+    { icon: "check", title: "Test before you launch", text: "Testing is recommended before production deployment." },
+  ] as const;
   return (
-    <div className="card p-3 sm:p-4">
-      <table className="w-full text-sm sm:text-base">
-        <caption className="sr-only">Comparison of Standard and Premium routes</caption>
-        <thead>
-          <tr className="text-ink sm:text-lg">
-            <td className={cell} />
-            <th scope="col" className={`${cell} font-semibold`}>Standard</th>
-            <th scope="col" className={`${cell} font-semibold`}>Premium</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line border-t border-line">
-          <tr>
-            <th scope="row" className={`${cell} font-medium text-ink`}>Designed for</th>
-            <td className={cell}>Competitive pricing and supported destination coverage</td>
-            <td className={cell}>Enhanced route characteristics, subject to destination availability and testing</td>
-          </tr>
-          {shared.map(([name, text]) => (
-            <tr key={name}>
-              <th scope="row" className={`${cell} font-medium text-ink`}>{name}</th>
-              <td colSpan={2} className={cell}>{text}</td>
-            </tr>
+    <div className="card p-3">
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="rounded-[1.1rem] bg-brand-50 p-7 sm:p-9">
+          <IconTile name="globe" />
+          <h3 className="mt-6 text-2xl font-semibold tracking-tight text-ink">Standard Routes</h3>
+          <p className="mt-3 text-lg">Designed for customers prioritizing competitive pricing and supported destination coverage.</p>
+        </div>
+        <div className="brand-band rounded-[1.1rem] p-7 text-on-brand sm:p-9">
+          <IconTile name="shield" />
+          <h3 className="mt-6 text-2xl font-semibold tracking-tight">Premium Routes</h3>
+          <p className="mt-3 text-lg">Designed for customers seeking enhanced route characteristics, subject to destination availability and testing.</p>
+        </div>
+      </div>
+      <div className="p-5 pt-8 sm:p-8">
+        <h3 className="font-semibold text-ink">With both route types</h3>
+        <ul className="mt-5 grid gap-6 md:grid-cols-3">
+          {shared.map((s) => (
+            <li key={s.title} className="flex gap-4">
+              <IconTile name={s.icon} />
+              <div>
+                <p className="font-medium text-ink">{s.title}</p>
+                <p className="mt-1 text-sm">{s.text}</p>
+              </div>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+      </div>
     </div>
   );
 }
@@ -209,18 +211,37 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
-export function FeatureList({ items }: { items: string[] }) {
+/** Checklist section: heading panel beside one list, so any number of items fits without gaps */
+export function FeatureList({ icon, title, intro, cta, items }: { icon: IconName; title: string; intro?: string; cta: Cta; items: string[] }) {
   return (
-    <ul className={`grid gap-4 ${gridCols[items.length]}`}>
-      {items.map((i) => (
-        <li key={i} className={`card flex gap-3 p-5 text-body ${cell(items.length)}`}>
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-            <Icon name="check" className="size-4" />
+    <Section>
+      <div className="card grid gap-3 p-3 lg:grid-cols-[2fr_3fr]">
+        <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-[1.1rem] bg-brand-50 p-7 sm:p-9">
+          {/* oversized line drawing of the panel's icon, cut off by the corner */}
+          <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 text-brand-200/60">
+            <Icon name={icon} className="size-44 stroke-[0.75] lg:size-60" />
           </span>
-          <span className="text-ink/80">{i}</span>
-        </li>
-      ))}
-    </ul>
+          <IconTile name={icon} />
+          <div className="relative">
+            <h2 className="text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">{title}</h2>
+            {intro && <p className="mt-3 text-lg">{intro}</p>}
+            <Link href={cta.href} className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-3 font-medium text-on-brand shadow-lg shadow-brand-600/25 hover:bg-brand-700">
+              {cta.label}
+            </Link>
+          </div>
+        </div>
+        <ul className="divide-y divide-line px-5 py-2 sm:px-8">
+          {items.map((i) => (
+            <li key={i} className="flex items-center gap-4 py-4 text-lg text-ink">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-on-brand">
+                <Icon name="check" className="size-4" />
+              </span>
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   );
 }
 
