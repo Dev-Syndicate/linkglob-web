@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type Field = {
@@ -55,7 +56,7 @@ export function EnquiryForm({ to, title, intro, subject, submit, fields }: {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const body = fields.map(({ label }) => `${label}: ${f.get(label) ?? ""}`).join("\n");
+    const body = fields.map(({ label }) => `${label}: ${f.get(label) ?? ""}`).join("\r\n");
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
@@ -73,6 +74,10 @@ export function EnquiryForm({ to, title, intro, subject, submit, fields }: {
           </label>
         ))}
       </div>
+      <p className="mt-6 text-sm">
+        We use the details you send to respond to your enquiry, as described in our{" "}
+        <Link href="/privacy" className="text-brand-600 underline">Privacy Policy</Link>.
+      </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="submit" className="rounded-full bg-brand-600 px-6 py-3 font-medium text-on-brand shadow-lg shadow-brand-600/25 hover:bg-brand-700">{submit}</button>
         <button type="reset" className="rounded-full border border-brand-200 bg-surface px-6 py-3 font-medium text-ink hover:bg-brand-50">Reset</button>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CardGrid, ContactCta, Faq, PageHero, Section, StepCards } from "@/components/blocks";
+import { CardGrid, ContactCta, Faq, PageHero, RouteComparison, Section, StepCards } from "@/components/blocks";
 import { WholesaleVisual } from "@/components/hero-visuals";
 import { contact } from "@/lib/site";
 
@@ -50,12 +50,7 @@ export default function Page() {
         title="Standard vs Premium Routes"
         intro="Every destination has different routing characteristics. Our team can help you identify the appropriate option based on your requirements."
       >
-        <CardGrid
-          items={[
-            { icon: "globe", title: "Standard Routes", text: "Designed for customers prioritizing competitive pricing and supported destination coverage." },
-            { icon: "shield", title: "Premium Routes", text: "Designed for customers seeking enhanced route characteristics, subject to destination availability and testing." },
-          ]}
-        />
+        <RouteComparison />
         <p className="mt-8">
           Route quality, CLI availability and pricing vary by destination. We recommend testing before production
           deployment.
@@ -73,6 +68,7 @@ export default function Page() {
       <Faq
         items={[
           { q: "Do you require minimum monthly traffic?", a: "Our prepaid service model does not require minimum traffic commitments, subject to applicable service terms." },
+          { q: "How do I request destination pricing?", a: "Send us your destination countries, expected traffic volume and preferred route type through the contact form or by email. Our sales team will reply with destination-specific rates." },
           { q: "Can I test routes before activation?", a: "Yes. Contact our team to discuss test-account availability and supported destinations." },
           { q: "Do you provide CLI routes?", a: "CLI-enabled routes are available for supported destinations, subject to applicable regulations and route availability." },
           { q: "How do I access call records?", a: "Customers can access available call detail records and failed call logs through the customer portal." },

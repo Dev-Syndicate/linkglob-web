@@ -13,6 +13,10 @@ Copy is **verbatim** from the live site (typos and odd wording included) so noth
 - No statistics unless the client can substantiate them.
 - **Verify before publishing:** exact FCC registration status, filing obligations and any STIR/SHAKEN statement (check official FCC records). The site shows the identifiers only.
 - **Needs the client's technical team to confirm first:** geographic redundancy, failover, recording, conferencing, CRM integration, encryption, high availability, automated billing, customer provisioning, white-label dashboards, APIs.
+- **Needs facts from the client (second site review, December 2026):** founding year and operating experience; interconnection protocols, codecs and technical requirements; rate-sheet format; what private label includes (portal, rates, customer accounts, billing tools); business VoIP features (IVR, queues, hunt groups, business hours) and supported devices; IP-PBX product, hosted or on-premises, integrations and backup options; response time; a real team, office or network photo.
+- **Needs the client to confirm as currently true:** 24/7 support, portal CDRs and failed-call logs, CLI routes, private-label options.
+- **Needs a US telecom attorney:** Terms (prepaid billing, suspension, liability, emergency calling, governing law) and the Privacy Policy.
+- The forms open the visitor's email app. If a form backend is added, update the form note, the contact page steps and the Privacy Policy section "Website Enquiry Forms".
 - Product screenshots must come from the actual platform. Still to come from the client: reseller dashboard, softphone (desktop and mobile), extension management, and the facts for a deployment options comparison.
 
 ---

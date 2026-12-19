@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLink, CardGrid, type CardItem, Compliance, ContactCta, Faq, HeroButtons, IconTile, Section, SignalWaves } from "@/components/blocks";
+import { ArrowLink, CardGrid, type CardItem, Compliance, ContactCta, Faq, HeroButtons, IconTile, RouteComparison, Section, SignalWaves } from "@/components/blocks";
 import { StepsPath } from "@/components/StepsPath";
 import { Icon, type IconName } from "@/components/icons";
 import { ForwardingMock, PbxMock, ResellerMock, RoutesMock } from "@/components/mockups";
@@ -197,6 +197,17 @@ export default function Home() {
               <div className="mt-auto">{o.visual}</div>
             </article>
           ))}
+        </div>
+      </Section>
+
+      {/* 4b. Route types */}
+      <Section
+        title="Standard vs Premium Routes"
+        intro="Two wholesale routing options. Route quality, CLI availability and pricing vary by destination."
+      >
+        <RouteComparison />
+        <div className="mt-8">
+          <ArrowLink href="/services/wholesale">See wholesale termination</ArrowLink>
         </div>
       </Section>
 

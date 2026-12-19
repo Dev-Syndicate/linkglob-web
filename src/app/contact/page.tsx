@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero, Section } from "@/components/blocks";
+import { PageHero, Section, StepCards } from "@/components/blocks";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import heroImage from "../../../public/contact-hero.webp";
 import { contact, services, solutions, tel } from "@/lib/site";
@@ -62,12 +62,21 @@ export default function Page() {
               { label: "Email", type: "email", autoComplete: "email", required: true },
               { label: "Phone", type: "tel", autoComplete: "tel", required: true },
               { label: "Country", autoComplete: "country-name", required: true, wide: true },
-              { label: "Service of interest", options: [...services, ...solutions].map((s) => s.label), required: true },
+              { label: "Service of interest", options: ["Wholesale test account", ...[...services, ...solutions].map((s) => s.label)], required: true },
               { label: "Preferred contact method", options: ["Email", "Phone"], required: true },
               { label: "Message", type: "textarea", required: true },
             ]}
           />
         </div>
+      </Section>
+      <Section brand title="What Happens After You Submit an Enquiry">
+        <StepCards
+          steps={[
+            { title: "Send the Email", text: "The form opens your email app with your details filled in. Send that email to reach our sales team." },
+            { title: "We Review Your Requirements", text: "Our team reviews your request and responds using your preferred contact method." },
+            { title: "Test or Discuss", text: "For wholesale test accounts, we coordinate the interconnection and route testing. For other services, we go through the available options with you." },
+          ]}
+        />
       </Section>
     </>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CardGrid, ContactCta, Faq, FeatureList, PageHero, Prose, Section } from "@/components/blocks";
+import { CardGrid, ContactCta, Faq, FeatureList, PageHero, Prose, Section, StepCards } from "@/components/blocks";
 import { BusinessVoipVisual } from "@/components/hero-visuals";
 import { ForwardingMock } from "@/components/mockups";
 import { contact } from "@/lib/site";
@@ -60,6 +60,15 @@ export default function Page() {
           </Prose>
           <ForwardingMock />
         </div>
+      </Section>
+      <Section title="Example: A Small Office Using Business VoIP" intro="A simple illustration of call forwarding and voicemail working together.">
+        <StepCards
+          steps={[
+            { title: "A Customer Calls", text: "The call comes in to the company's business number and rings at the office." },
+            { title: "The Call Is Forwarded", text: "The team is out visiting clients, so the forwarding rule sends the call to a colleague who is available." },
+            { title: "Voicemail Takes Over", text: "If nobody can answer, the caller leaves a voicemail and the team calls back later." },
+          ]}
+        />
       </Section>
       <Section title="Why Choose LinkGlob?">
         <FeatureList

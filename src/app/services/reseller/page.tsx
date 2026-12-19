@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CardGrid, ContactCta, Faq, FeatureList, PageHero, Prose, Section, StepCards } from "@/components/blocks";
+import { CardGrid, ContactCta, Faq, FeatureList, IconTile, PageHero, Prose, Section, StepCards } from "@/components/blocks";
 import { ResellerVisual } from "@/components/hero-visuals";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { contact } from "@/lib/site";
@@ -8,6 +8,28 @@ export const metadata: Metadata = {
   title: "VoIP Reseller Programme",
   description: "Offer SIP termination, SIP trunking and other supported VoIP solutions under your own brand with the LinkGlob reseller programme.",
 };
+
+const scope = [
+  {
+    icon: "check",
+    title: "Part of the Programme",
+    items: [
+      "Wholesale voice connectivity to supported destinations.",
+      "Help with service setup, connectivity and troubleshooting, within the agreed support scope.",
+      "A sales contact to discuss pricing and commercial terms.",
+    ],
+  },
+  {
+    icon: "document",
+    title: "Subject to Availability and Approval",
+    items: [
+      "Private-label branding and what it covers.",
+      "SIP termination and SIP trunking for your package.",
+      "Portal, rate management, customer account and billing tools.",
+      "Pricing, setup costs and support scope.",
+    ],
+  },
+] as const;
 
 export default function Page() {
   return (
@@ -42,6 +64,29 @@ export default function Page() {
           items={[
             { icon: "globe", title: "SIP Termination", text: "Carry your customers' outbound calls over SIP to supported destinations through LinkGlob's wholesale voice routes." },
             { icon: "server", title: "SIP Trunking", text: "Connect your customers' phone systems to external telephone networks over an IP connection instead of traditional phone lines." },
+          ]}
+        />
+      </Section>
+      <Section title="What to Confirm Before You Launch" intro="Some parts of the programme depend on your agreed package. Please confirm them with our team before offering them to your customers.">
+        <div className="grid gap-6 md:grid-cols-2">
+          {scope.map((s) => (
+            <div key={s.title} className="card p-6">
+              <IconTile name={s.icon} />
+              <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5">
+                {s.items.map((i) => <li key={i}>{i}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Example: How a Reseller Business Can Work" intro="A simple illustration. Your own arrangement depends on your agreed package.">
+        <StepCards
+          steps={[
+            { title: "You Win the Customer", text: "A local company needs voice services. You agree the service and price with them under your own brand." },
+            { title: "You Set Up the Service", text: "You arrange the agreed service with LinkGlob, and our team assists with setup and connectivity." },
+            { title: "LinkGlob Carries the Calls", text: "Your customer's calls run over LinkGlob's wholesale voice routes, charged to your account." },
+            { title: "You Look After the Customer", text: "You bill and support your customer. LinkGlob supports you on the services it supplies, within the agreed scope." },
           ]}
         />
       </Section>

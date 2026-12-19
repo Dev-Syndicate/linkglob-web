@@ -132,6 +132,43 @@ export function CardGrid({ items }: { items: CardItem[] }) {
   );
 }
 
+/** Standard vs Premium table (home and wholesale). Rows without a difference span both columns. */
+export function RouteComparison() {
+  const cell = "p-3 text-left align-top sm:px-6 sm:py-4";
+  const shared = [
+    ["CLI", "Both: CLI-enabled options where available and permitted"],
+    ["Pricing", "Both: quoted per destination, based on your traffic profile"],
+    ["Testing", "Both: recommended before production deployment"],
+  ];
+  return (
+    <div className="card p-3 sm:p-4">
+      <table className="w-full text-sm sm:text-base">
+        <caption className="sr-only">Comparison of Standard and Premium routes</caption>
+        <thead>
+          <tr className="text-ink sm:text-lg">
+            <td className={cell} />
+            <th scope="col" className={`${cell} font-semibold`}>Standard</th>
+            <th scope="col" className={`${cell} font-semibold`}>Premium</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line border-t border-line">
+          <tr>
+            <th scope="row" className={`${cell} font-medium text-ink`}>Designed for</th>
+            <td className={cell}>Competitive pricing and supported destination coverage</td>
+            <td className={cell}>Enhanced route characteristics, subject to destination availability and testing</td>
+          </tr>
+          {shared.map(([name, text]) => (
+            <tr key={name}>
+              <th scope="row" className={`${cell} font-medium text-ink`}>{name}</th>
+              <td colSpan={2} className={cell}>{text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** Numbered step cards, for 3 or 4 steps */
 export function StepCards({ steps }: { steps: { title: string; text: string }[] }) {
   return (

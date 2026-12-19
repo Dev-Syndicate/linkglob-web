@@ -14,12 +14,19 @@ const sections: LegalSection[] = [
     body: [
       "We may collect the following categories of information:",
       [
-        item("Contact Information", "Information submitted through our contact forms, email or telephone communications, including your name, company name, business email address, phone number and enquiry details."),
+        item("Contact Information", "Information you send us by email, including messages prepared with our website enquiry forms, or give us by telephone, including your name, company name, business email address, phone number and enquiry details."),
         item("Business and Account Information", "Information required to establish and manage customer accounts, including company details, billing contacts, technical contacts and account configuration information."),
         item("Technical Information", "Information required to provide and maintain our services, which may include IP addresses, SIP configuration information, network information and technical logs."),
         item("Telecommunications Records", "Information generated through service usage, including call detail records (CDRs), call routing information, account activity and service usage records."),
         item("Payment Information", "Information relating to account funding and payment transactions. Where payments are processed by third-party payment providers, their own privacy policies also apply."),
       ],
+    ],
+  },
+  {
+    title: "Website Enquiry Forms",
+    body: [
+      "The enquiry forms on this website do not send your details to our web server. When you submit a form, your own email application opens with a message containing the details you entered. We receive those details only if you send that email.",
+      "Emails you send us are processed by your email provider and ours.",
     ],
   },
   {
@@ -60,9 +67,9 @@ const sections: LegalSection[] = [
   {
     title: "Website Cookies and Tracking",
     body: [
-      "Our website's use of cookies and similar technologies depends on the services and technologies implemented on the website.",
       // The client's draft asks for this section to say accurately what the site uses. Update it if analytics or ads are ever added.
-      "This website does not currently use analytics, advertising or other tracking technologies.",
+      "This website does not currently use analytics, advertising or other tracking technologies, and it does not set cookies.",
+      "Like most websites, our hosting provider may automatically process technical data in server logs, such as IP address, browser type, pages requested and time of access, to deliver and secure the website.",
       "Please contact us if you have questions about website data collection.",
     ],
   },
@@ -130,7 +137,7 @@ export default function Page() {
     <LegalPage
       icon="shield"
       title="Privacy Policy"
-      effective="December 15, 2026"
+      effective="December 19, 2026"
       intro={[
         "LinkGlob LLC (\"LinkGlob,\" \"we,\" \"our\" or \"us\") respects your privacy and is committed to protecting the personal information you share with us.",
         "This Privacy Policy explains how we collect, use, disclose and protect information when you visit our website or use our telecommunications services.",
