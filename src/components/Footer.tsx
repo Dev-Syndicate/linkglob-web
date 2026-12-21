@@ -74,7 +74,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 rounded-2xl bg-page px-6 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line pt-8">
+          <Image src="/paypal-verified.webp" alt="PayPal Verified" width={320} height={320} sizes="80px" className="size-20" />
+          <Image src="/paypal.webp" alt="PayPal" width={480} height={127} sizes="121px" className="h-8 w-auto" />
+          <p className="max-w-md text-sm">
+            We accept PayPal for prepaid account funding. Payment instructions are provided during account setup.
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 rounded-2xl bg-page px-6 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p>© 2026 {contact.company}. All rights reserved.</p>
             <p className="mt-1 text-xs">

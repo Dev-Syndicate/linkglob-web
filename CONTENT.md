@@ -10,7 +10,7 @@ Copy is **verbatim** from the live site (typos and odd wording included) so noth
 
 - Brand is **LinkGlob** everywhere; the legal entity is **LinkGlob LLC**. Never "Link Glob" or "Linkglob".
 - Retired claims, do not bring back: "90%+ CLI routes", "never drop your calls", "goes live instantly", "lowest possible rates", residential service, comparisons with Avaya / Cisco / Microsoft.
-- PayPal returns to the footer (client request, December 2026) once the client confirms the account is still verified: PayPal's old "verified" link for billing@linkglob.com now redirects to a generic contact page, so the badge is not linked.
+- PayPal is back in the footer (client request, account confirmed as verified in December 2026). PayPal's old "verified" link for billing@linkglob.com now redirects to a generic contact page, so the badge is not linked.
 - The office photo (`public/office.webp`) carries a faint watermark. Use confirmed in December 2026.
 - No statistics unless the client can substantiate them.
 - **Verify before publishing:** exact FCC registration status, filing obligations and any STIR/SHAKEN statement (check official FCC records). The site shows the identifiers only.
