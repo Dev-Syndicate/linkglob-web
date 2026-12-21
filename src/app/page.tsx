@@ -4,7 +4,7 @@ import { ArrowLink, CardGrid, type CardItem, Compliance, ContactCta, Faq, HeroBu
 import { StepsPath } from "@/components/StepsPath";
 import { Icon, type IconName } from "@/components/icons";
 import { ForwardingMock, PbxMock, ResellerMock, RoutesMock } from "@/components/mockups";
-import heroImage from "../../public/home-hero.webp";
+import heroImage from "../../public/home-hero-city.webp";
 
 // Copy supplied by the client (see CONTENT.md). No invented stats, logos or reviews.
 
@@ -115,7 +115,7 @@ export default function Home() {
     <>
       {/* 1. Hero: what we do, for whom, and the primary action */}
       <section className="hero-glow">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-36 sm:pt-44 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-36 sm:pt-44 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
               Global VoIP Termination &amp; <span className="text-gradient">Wholesale Voice Solutions</span>
@@ -141,8 +141,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          {/* rendered in Blender from design/home-hero.py */}
-          <Image src={heroImage} alt="" loading="eager" sizes="(min-width: 64rem) 500px, (min-width: 40rem) 448px, 90vw" className="anim-float mx-auto h-auto w-full max-w-md lg:max-w-none" />
+          <Image src={heroImage} alt="" loading="eager" sizes="(min-width: 80rem) 640px, (min-width: 64rem) 560px, (min-width: 40rem) 576px, 90vw" className="anim-float mx-auto h-auto w-full max-w-xl lg:max-w-none xl:w-[calc(100%+4rem)]" />
         </div>
       </section>
 
