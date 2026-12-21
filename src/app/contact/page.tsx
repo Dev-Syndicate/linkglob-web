@@ -36,6 +36,7 @@ export default function Page() {
       <Section wide>
         <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
           <EnquiryForm
+            look="frosted"
             to={contact.sales}
             title="Send Us an Enquiry"
             intro="Tell us a little about your business and the service you are interested in. Our team will review your request and respond using your preferred contact method."
