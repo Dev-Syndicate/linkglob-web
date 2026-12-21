@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero, Section, StepCards } from "@/components/blocks";
+import { IconTile, PageHero, Section, StepCards } from "@/components/blocks";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import heroImage from "../../../public/contact-hero.webp";
+import officeImage from "../../../public/office.webp";
 import { contact, services, solutions, tel } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const departments = [
-  { title: "Sales Enquiries", email: contact.sales, text: "For wholesale rates, route testing, reseller partnerships and new service enquiries." },
-  { title: "Technical Support", email: contact.support, text: "For SIP interconnection, routing issues and technical assistance." },
-  { title: "Billing Support", email: contact.billing, text: "For prepaid balances, account funding and billing enquiries." },
-];
+  { icon: "users", title: "Sales Enquiries", email: contact.sales, text: "For wholesale rates, route testing, reseller partnerships and new service enquiries." },
+  { icon: "headset", title: "Technical Support", email: contact.support, text: "For SIP interconnection, routing issues and technical assistance." },
+  { icon: "wallet", title: "Billing Support", email: contact.billing, text: "For prepaid balances, account funding and billing enquiries." },
+] as const;
 
 const link = "text-brand-600 hover:underline";
 
@@ -32,24 +33,8 @@ export default function Page() {
           "Contact the appropriate department below or submit an enquiry using our contact form.",
         ]}
       />
-      <Section>
-        <div className="grid items-start gap-12 lg:grid-cols-2">
-          <div className="card space-y-8 p-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-ink">Our Contact Information</h2>
-            <address className="text-lg not-italic">
-              <span className="font-semibold text-ink">{contact.company}</span>
-              {[...contact.address, "United States"].map((l) => <span key={l} className="block">{l}</span>)}
-              <span className="mt-4 block">Telephone: <a href={tel(contact.phone)} className={link}>{contact.phone}</a></span>
-              <span className="block">Fax: {contact.fax}</span>
-            </address>
-            {departments.map((d) => (
-              <div key={d.email}>
-                <h3 className="text-lg font-semibold text-ink">{d.title}</h3>
-                <a href={`mailto:${d.email}`} className={`mt-1 inline-block text-lg ${link}`}>{d.email}</a>
-                <p className="mt-1">{d.text}</p>
-              </div>
-            ))}
-          </div>
+      <Section wide>
+        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
           <EnquiryForm
             to={contact.sales}
             title="Send Us an Enquiry"
@@ -67,6 +52,33 @@ export default function Page() {
               { label: "Message", type: "textarea", required: true },
             ]}
           />
+          <div className="flex flex-col gap-6">
+            {/* grows so this column ends level with the form */}
+            <div className="card relative min-h-64 grow overflow-hidden">
+              <Image src={officeImage} alt="Brick office building at 80 Blue Ravine Rd, Folsom, California" fill sizes="(min-width: 64rem) 40vw, 95vw" className="object-cover object-[50%_20%]" />
+            </div>
+            <div className="card p-6">
+              <h2 className="text-xl font-semibold tracking-tight text-ink">Our Contact Information</h2>
+              <address className="mt-4 not-italic">
+                <span className="font-semibold text-ink">{contact.company}</span>
+                {[...contact.address, "United States"].map((l) => <span key={l} className="block">{l}</span>)}
+                <span className="mt-3 block">Telephone: <a href={tel(contact.phone)} className={link}>{contact.phone}</a></span>
+                <span className="block">Fax: {contact.fax}</span>
+              </address>
+            </div>
+            <ul className="card space-y-5 p-6">
+              {departments.map((d) => (
+                <li key={d.email} className="flex gap-4">
+                  <IconTile name={d.icon} />
+                  <div>
+                    <h3 className="font-semibold text-ink">{d.title}</h3>
+                    <a href={`mailto:${d.email}`} className={link}>{d.email}</a>
+                    <p className="mt-1 text-sm">{d.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
       <Section brand title="What Happens After You Submit an Enquiry">

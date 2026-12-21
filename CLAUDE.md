@@ -32,7 +32,7 @@ All colors live in [src/app/theme.css](src/app/theme.css). Changing a value ther
 - Use only theme tokens in components: `brand-50…700`, `ink`, `body`, `muted`, `on-brand`, `page`, `surface`, `line`, `line-strong`, `neutral-soft`, `glow`, `glow-soft`, `card-end`, `success(-soft)`, `warning`, `info(-soft)`.
 - Never write raw hex/rgb in components, and never use Tailwind's default palette (`slate-*`, `white`, `emerald-*` …).
 - Need a new color? Add a token to `theme.css` first, then use it.
-- Shared surfaces are the `card`, `tile` and `hero-glow` utilities in `globals.css`. They read their colors from the theme too.
+- Shared surfaces are the `card`, `tile`, `glass` (enquiry form) and `hero-glow` utilities in `globals.css`. They read their colors from the theme too.
 - Check with: `grep -rnE "#[0-9a-fA-F]{3,6}|rgb\(|-(white|black|slate|gray|zinc|stone|red|orange|amber|yellow|green|emerald|teal|sky|blue|indigo|violet|purple|pink|rose)\b" src --include=*.tsx` (should print nothing).
 
 ## UI rules

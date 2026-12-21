@@ -81,6 +81,7 @@ export function Section({
   children,
   id,
   brand,
+  wide,
   art,
 }: {
   title?: string;
@@ -89,13 +90,15 @@ export function Section({
   id?: string;
   /** full-width band in the primary color, to break up the white */
   brand?: boolean;
+  /** use the side space on large screens */
+  wide?: boolean;
   /** decorative background layer (e.g. <SignalWaves>), drawn behind the content */
   art?: React.ReactNode;
 }) {
   return (
     <section id={id} className={`scroll-mt-24 ${brand ? "brand-band my-10 text-on-brand" : ""} ${art ? "relative overflow-hidden" : ""}`}>
       {art}
-      <div className={`relative mx-auto max-w-6xl px-6 ${brand ? "py-20" : "py-14"}`}>
+      <div className={`relative mx-auto px-6 ${wide ? "max-w-[110rem] xl:px-12" : "max-w-6xl"} ${brand ? "py-20" : "py-14"}`}>
         {title && <h2 className={`text-3xl font-semibold tracking-tight ${brand ? "text-on-brand" : "text-ink"}`}>{title}</h2>}
         {intro && <p className={`mt-3 max-w-2xl text-lg ${brand ? "text-on-brand" : ""}`}>{intro}</p>}
         {(title || intro) && <div className="mb-10" />}

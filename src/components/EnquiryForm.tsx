@@ -15,7 +15,7 @@ type Field = {
   wide?: boolean;
 };
 
-const input = "mt-1 w-full rounded-lg border border-brand-100 bg-surface px-4 py-2.5 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100";
+const input = "mt-1 w-full rounded-xl border border-brand-300/70 bg-surface/70 px-4 py-2.5 transition-colors hover:border-brand-500 focus:border-brand-500 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-300/60";
 
 function Control({ label, type = "text", options, required, autoComplete }: Field) {
   if (options)
@@ -62,32 +62,32 @@ export function EnquiryForm({ to, title, intro, subject, submit, fields }: {
   }
 
   return (
-    <form onSubmit={onSubmit} onReset={() => setSent(false)} className="card p-8">
+    <form onSubmit={onSubmit} onReset={() => setSent(false)} className="glass p-6 sm:p-8">
       <h2 className="text-2xl font-semibold tracking-tight text-ink">{title}</h2>
       {intro && <p className="mt-3">{intro}</p>}
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {fields.map((f) => (
           <label key={f.label} className={`block text-sm font-medium text-ink ${f.type === "textarea" || f.options || f.wide ? "sm:col-span-2" : ""}`}>
             {f.label}
-            {!f.required && <span className="font-normal text-muted"> (optional)</span>}
+            {!f.required && <span className="font-normal text-body"> (optional)</span>}
             <Control {...f} />
           </label>
         ))}
       </div>
       <p className="mt-6 text-sm">
         We use the details you send to respond to your enquiry, as described in our{" "}
-        <Link href="/privacy" className="text-brand-600 underline">Privacy Policy</Link>.
+        <Link href="/privacy" className="text-brand-700 underline">Privacy Policy</Link>.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="submit" className="rounded-full bg-brand-600 px-6 py-3 font-medium text-on-brand shadow-lg shadow-brand-600/25 hover:bg-brand-700">{submit}</button>
-        <button type="reset" className="rounded-full border border-brand-200 bg-surface px-6 py-3 font-medium text-ink hover:bg-brand-50">Reset</button>
+        <button type="reset" className="rounded-full border border-brand-300/70 bg-surface/70 px-6 py-3 font-medium text-ink hover:bg-surface">Reset</button>
       </div>
-      <p className="mt-4 text-sm text-muted">
+      <p className="mt-4 text-sm">
         Submitting opens your email app with the message filled in. You can also write to{" "}
-        <a href={`mailto:${to}`} className="text-brand-600 hover:underline">{to}</a>.
+        <a href={`mailto:${to}`} className="text-brand-700 underline">{to}</a>.
       </p>
       {sent && (
-        <p role="status" className="mt-5 rounded-lg bg-brand-50 p-4 text-sm text-brand-700">
+        <p role="status" className="mt-5 rounded-xl bg-surface/90 p-4 text-sm text-brand-700">
           Your email app should now open with your message. Send it there and we will be in touch soon.
         </p>
       )}

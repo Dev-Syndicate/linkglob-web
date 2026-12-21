@@ -52,6 +52,17 @@ body {
     0 24px 48px -28px color-mix(in srgb, var(--color-brand-600) 25%, transparent);
 }
 
+/* White glass panel (enquiry form): soft blue gradient glowing through white, blue shadow, no outline */
+@utility glass {
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--color-surface) 45%, transparent) 0 38%, transparent 38.2%),
+    radial-gradient(75% 50% at 100% 0%, color-mix(in srgb, var(--color-brand-300) 55%, transparent) 0%, transparent 100%),
+    radial-gradient(85% 50% at 0% 100%, color-mix(in srgb, var(--color-brand-300) 45%, transparent) 0%, transparent 100%),
+    linear-gradient(160deg, var(--color-surface) 0%, var(--color-brand-50) 100%);
+  box-shadow: 0 28px 56px -24px color-mix(in srgb, var(--color-brand-600) 45%, transparent);
+}
+
 /* Small white surface used inside cards (rows, chips, mock UI, menus) */
 @utility tile {
   border-radius: 0.875rem;

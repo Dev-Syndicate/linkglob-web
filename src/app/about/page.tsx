@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { CardGrid, Compliance, ContactCta, PageHero, Prose, Section } from "@/components/blocks";
+import Image from "next/image";
+import { CardGrid, Compliance, ContactCta, OfficeDetails, PageHero, Prose, Section } from "@/components/blocks";
 import { AboutVisual } from "@/components/hero-visuals";
+import officeImage from "../../../public/office.webp";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -51,6 +53,15 @@ export default function Page() {
             company&apos;s communications, LinkGlob is ready to discuss your requirements.
           </p>
         </Prose>
+      </Section>
+      <Section>
+        <div className="card grid gap-3 p-3 lg:grid-cols-[3fr_2fr]">
+          <Image src={officeImage} alt="Brick office building at 80 Blue Ravine Rd, Folsom, California" sizes="(min-width: 64rem) 640px, 95vw" className="h-auto w-full rounded-[1.1rem]" />
+          <div className="self-center p-5 text-lg sm:p-8">
+            <h2 className="mb-5 text-3xl font-semibold tracking-tight text-ink">Our Office</h2>
+            <OfficeDetails />
+          </div>
+        </div>
       </Section>
       <Compliance />
       <ContactCta
