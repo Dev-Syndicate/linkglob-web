@@ -4,9 +4,9 @@ import { Icon } from "./icons";
 
 export function RoutesMock() {
   const rows = [
-    { dest: "+1  USA", route: "Premium", tone: "text-brand-600" },
-    { dest: "+44  UK", route: "Standard", tone: "text-info" },
-    { dest: "+91  India", route: "CLI route", tone: "text-success" },
+    { dest: "+1 212", route: "Premium", tone: "text-brand-600" },
+    { dest: "+1 310", route: "Standard", tone: "text-info" },
+    { dest: "+1 312", route: "CLI route", tone: "text-success" },
   ];
   return (
     <div aria-hidden className="space-y-2.5">

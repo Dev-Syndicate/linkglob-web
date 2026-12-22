@@ -152,9 +152,9 @@ export function AboutVisual() {
 export function WholesaleVisual() {
   const rows = [
     { to: "+1 916 ••• ••••", time: "04:12", route: "Premium" },
-    { to: "+44 20 •••• ••••", time: "01:47", route: "Standard" },
-    { to: "+91 22 •••• ••••", time: "09:30", route: "Premium" },
-    { to: "+55 11 •••• ••••", time: "02:05", route: "Standard" },
+    { to: "+1 212 ••• ••••", time: "01:47", route: "Standard" },
+    { to: "+1 305 ••• ••••", time: "09:30", route: "Premium" },
+    { to: "+1 713 ••• ••••", time: "02:05", route: "Standard" },
   ];
   return (
     <Stage>
