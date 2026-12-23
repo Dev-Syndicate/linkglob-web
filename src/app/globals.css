@@ -18,12 +18,19 @@ body {
 }
 
 /* Blue gradient text for a highlighted word or phrase (light backgrounds only) */
+/* Twice as wide as the text and mirrored, so sliding it one full tile loops seamlessly (motion below). */
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--color-brand-500) 0%, var(--color-brand-600) 45%, var(--color-brand-700) 100%);
+  background: linear-gradient(100deg, var(--color-brand-500) 0%, var(--color-brand-600) 50%, var(--color-brand-500) 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: text-flow 6s linear infinite;
+  }
 }
+
+@keyframes text-flow { to { background-position: 200% 0; } }
 
 /* Scrollbar: slim rounded brand handle on a light track.
  * Chrome/Edge/Safari use the ::-webkit-scrollbar rules; Firefox gets the standard properties
