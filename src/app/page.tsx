@@ -8,14 +8,6 @@ import heroImage from "../../public/home-hero-city.webp";
 
 // Copy supplied by the client (see CONTENT.md). No invented stats, logos or reviews.
 
-const keyBenefits = [
-  "Global A-Z voice termination",
-  "CLI-enabled routes (subject to destination availability)",
-  "24/7 technical support",
-  "Flexible prepaid accounts",
-  "No minimum traffic commitments (subject to service terms)",
-];
-
 const benefits: CardItem[] = [
   { icon: "globe", title: "Global A-Z Coverage", text: "Voice termination across supported international destinations." },
   { icon: "route", title: "CLI Route Options", text: "Access CLI-enabled routes where available and permitted." },
@@ -132,16 +124,8 @@ export default function Home() {
               primary={{ label: "Request a Test Account", href: "/contact" }}
               secondary={{ label: "Explore Our Services", href: "#services" }}
             />
-            <ul className="mt-9 max-w-lg space-y-3 text-sm font-medium text-ink">
-              {keyBenefits.map((b) => (
-                <li key={b} className="flex items-start gap-2">
-                  <Icon name="check" className="mt-0.5 size-4 shrink-0 text-brand-600" />
-                  {b}
-                </li>
-              ))}
-            </ul>
           </div>
-          <Image src={heroImage} alt="" loading="eager" sizes="(min-width: 80rem) 820px, (min-width: 64rem) 560px, (min-width: 40rem) 576px, 90vw" className="anim-float mx-auto h-auto w-full max-w-xl lg:max-w-none xl:w-[calc(100%+4rem)]" />
+          <Image src={heroImage} alt="" loading="eager" sizes="(min-width: 80rem) 736px, (min-width: 64rem) 560px, (min-width: 40rem) 608px, 90vw" className="anim-float mx-auto h-auto w-full max-w-[38rem] xl:max-w-[46rem]" />
         </div>
       </section>
 
