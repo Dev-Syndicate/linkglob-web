@@ -13,7 +13,6 @@ export default function Page() {
   return (
     <>
       <PageHero
-        icon="phoneForward"
         visual={<BusinessVoipVisual />}
         title="Corporate Business VoIP Solutions"
         subtitle="Smarter Business Calling. Flexible Communication. Better Control."

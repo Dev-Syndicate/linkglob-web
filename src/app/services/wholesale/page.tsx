@@ -12,7 +12,6 @@ export default function Page() {
   return (
     <>
       <PageHero
-        icon="globe"
         visual={<WholesaleVisual />}
         title="Wholesale VoIP Termination"
         subtitle="Global A-Z VoIP Termination for Carriers, Operators and Service Providers"

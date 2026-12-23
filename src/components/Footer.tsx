@@ -25,7 +25,7 @@ const emails = [
 export function Footer() {
   return (
     <footer className="mt-auto bg-surface text-body">
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-6">
+      <div className="mx-auto max-w-[90rem] px-6 pt-16 pb-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1.1fr_1.5fr]">
           <div>
             <Image src="/linkglob-full.png" alt="LinkGlob: Connect, Communicate, Grow" width={1075} height={603} sizes="200px" className="h-28 w-auto" />

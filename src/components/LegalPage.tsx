@@ -20,7 +20,7 @@ export function LegalPage({ icon, title, effective, intro, sections, contactTitl
   const h2 = "pt-6 text-2xl font-semibold tracking-tight text-ink";
   return (
     <>
-      <PageHero icon={icon} visual={<LegalVisual icon={icon} />} title={title} intro={[`Effective Date: ${effective}`]} />
+      <PageHero visual={<LegalVisual icon={icon} />} title={title} intro={[`Effective Date: ${effective}`]} />
       <Section>
         <Prose>
           {intro.map((p) => <p key={p}>{p}</p>)}

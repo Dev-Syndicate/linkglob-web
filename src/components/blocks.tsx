@@ -35,15 +35,14 @@ export function HeroButtons({ primary, secondary }: { primary: Cta; secondary: C
 }
 
 export function PageHero({
-  icon,
   title,
   subtitle,
   intro,
   primary,
   secondary,
   visual,
+  wideVisual,
 }: {
-  icon: IconName;
   title: string;
   subtitle?: string;
   /** one string per paragraph */
@@ -52,20 +51,21 @@ export function PageHero({
   secondary?: Cta;
   /** decorative artwork: beside the text on desktop, below it on smaller screens */
   visual: React.ReactNode;
+  /** larger artwork slot that takes up more of the space beside the text */
+  wideVisual?: boolean;
 }) {
   return (
     <section className="hero-glow border-b border-brand-100/60">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 pb-20 pt-36 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex max-w-[90rem] flex-col gap-12 px-6 pb-20 pt-36 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <IconTile name={icon} />
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{title}</h1>
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{title}</h1>
           {subtitle && <p className="mt-4 max-w-3xl text-xl font-medium text-brand-600 sm:text-2xl">{subtitle}</p>}
           <div className="mt-5 max-w-2xl space-y-4 text-lg">
             {intro.map((p) => <p key={p}>{p}</p>)}
           </div>
           {primary && secondary && <HeroButtons primary={primary} secondary={secondary} />}
         </div>
-        <div className="mx-auto w-full max-w-md shrink-0 lg:mx-0 lg:w-[27rem] xl:w-[30rem]">{visual}</div>
+        <div className={`mx-auto w-full shrink-0 lg:mx-0 ${wideVisual ? "max-w-xl lg:w-[30rem] xl:w-[38rem] 2xl:w-[46rem]" : "max-w-md lg:w-[27rem] xl:w-[30rem]"}`}>{visual}</div>
       </div>
     </section>
   );
@@ -98,7 +98,7 @@ export function Section({
   return (
     <section id={id} className={`scroll-mt-24 ${brand ? "brand-band my-10 text-on-brand" : ""} ${art ? "relative overflow-hidden" : ""}`}>
       {art}
-      <div className={`relative mx-auto px-6 ${wide ? "max-w-[110rem] xl:px-12" : "max-w-6xl"} ${brand ? "py-20" : "py-14"}`}>
+      <div className={`relative mx-auto px-6 ${wide ? "max-w-[110rem] xl:px-12" : "max-w-[90rem]"} ${brand ? "py-20" : "py-14"}`}>
         {title && <h2 className={`text-3xl font-semibold tracking-tight ${brand ? "text-on-brand" : "text-ink"}`}>{title}</h2>}
         {intro && <p className={`mt-3 max-w-2xl text-lg ${brand ? "text-on-brand" : ""}`}>{intro}</p>}
         {(title || intro) && <div className="mb-10" />}
@@ -314,7 +314,7 @@ export function SignalWaves({
 
 export function ContactCta({ title, text, cta, href = "/contact" }: { title: string; text: string[]; cta: string; href?: string }) {
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-20 pt-6">
+    <section className="mx-auto max-w-[90rem] px-6 pb-20 pt-6">
       <div className="card p-3" data-no-reveal>
         <div className="brand-band relative overflow-hidden rounded-[1.1rem] px-8 py-12 text-on-brand sm:px-12 sm:py-16">
           {/* Signal waves + broadcast rings: voice traffic on the move */}

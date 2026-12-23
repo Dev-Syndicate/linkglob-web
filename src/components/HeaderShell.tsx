@@ -31,7 +31,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         onMouseLeave={() => setMenuClosed(false)}
         data-menu-closed={menuClosed || undefined}
         data-top={!scrolled || undefined}
-        className={`relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 transition-[background-color,box-shadow,border-radius] duration-300 sm:px-6 ${
+        className={`relative mx-auto flex h-16 max-w-[90rem] items-center justify-between px-4 transition-[background-color,box-shadow,border-radius] duration-300 sm:px-6 ${
           scrolled ? "rounded-[32px] bg-surface/90 shadow-xl shadow-brand-500/25 backdrop-blur-md" : "rounded-none bg-transparent shadow-none"
         }`}
       >

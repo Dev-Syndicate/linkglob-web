@@ -23,8 +23,8 @@ export default function Page() {
   return (
     <>
       <PageHero
-        icon="mail"
-        visual={<Image src={heroImage} alt="" loading="eager" sizes="(min-width: 64rem) 400px, 288px" className="anim-float mx-auto h-auto w-72 lg:w-[25rem]" />}
+        wideVisual
+        visual={<Image src={heroImage} alt="" loading="eager" sizes="(min-width: 96rem) 736px, (min-width: 80rem) 608px, (min-width: 64rem) 480px, 576px" className="anim-float h-auto w-full" />}
         title="Contact LinkGlob"
         subtitle="Let's Discuss Your Voice Communication Requirements"
         intro={[
@@ -36,7 +36,6 @@ export default function Page() {
       <Section wide>
         <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
           <EnquiryForm
-            look="frosted"
             to={contact.sales}
             title="Send Us an Enquiry"
             intro="Tell us a little about your business and the service you are interested in. Our team will review your request and respond using your preferred contact method."

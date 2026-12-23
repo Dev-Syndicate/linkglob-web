@@ -16,7 +16,7 @@ export const services = [
 
 export const solutions = [
   { href: "/solutions/business-voip", label: "Corporate Business VoIP", icon: "phoneForward", desc: "Flexible calling and call forwarding" },
-  { href: "/solutions/ip-pbx", label: "Unified Communications – IP-PBX", icon: "server", desc: "Calls and extensions on one IP-based system" },
+  { href: "/solutions/ip-pbx", label: "Unified Communications & IP-PBX", icon: "server", desc: "Calls and extensions on one IP-based system" },
 ] as const;
 
 // Identifiers only: the client wants status and STIR/SHAKEN statements verified against FCC records before we publish any.

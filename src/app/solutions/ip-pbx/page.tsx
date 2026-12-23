@@ -5,7 +5,7 @@ import { PbxDiagram, PbxMock } from "@/components/mockups";
 import { contact } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Unified Communications – IP-PBX Solutions",
+  title: "Unified Communications & IP-PBX Solutions",
   description: "Manage internal extensions, external calling and supported communication features with LinkGlob's Unified Communications and IP-PBX solutions.",
 };
 
@@ -15,9 +15,8 @@ export default function Page() {
   return (
     <>
       <PageHero
-        icon="server"
         visual={<IpPbxVisual />}
-        title="Unified Communications – IP-PBX Solutions"
+        title="Unified Communications & IP-PBX Solutions"
         subtitle="Modern Business Communications Through IP-Based Technology"
         intro={[
           "Simplify your business communications with LinkGlob's Unified Communications and IP-PBX solutions.",

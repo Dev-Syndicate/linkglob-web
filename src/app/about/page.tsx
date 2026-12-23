@@ -13,7 +13,6 @@ export default function Page() {
   return (
     <>
       <PageHero
-        icon="building"
         visual={<AboutVisual />}
         title="About LinkGlob"
         subtitle="Connecting Businesses Through Reliable Voice Solutions"

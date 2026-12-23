@@ -35,7 +35,6 @@ export default function Page() {
   return (
     <>
       <PageHero
-        icon="store"
         visual={<ResellerVisual />}
         title="VoIP Reseller Programme"
         subtitle="Build Your Own VoIP Business with LinkGlob"
