@@ -174,14 +174,13 @@ export function RouteComparison() {
   );
 }
 
-/** Numbered step cards, for 3 or 4 steps */
+/** Step cards in order, for 3 or 4 steps (the ordered list still gives screen readers the numbers) */
 export function StepCards({ steps }: { steps: { title: string; text: string }[] }) {
   return (
     <ol className={`grid gap-6 ${gridCols[steps.length]}`}>
-      {steps.map((s, i) => (
+      {steps.map((s) => (
         <li key={s.title} className="card p-6 text-body">
-          <span className="flex size-10 items-center justify-center rounded-full bg-brand-600 font-semibold text-on-brand shadow-lg shadow-brand-600/25">{i + 1}</span>
-          <h3 className="mt-5 text-lg font-semibold text-ink">{s.title}</h3>
+          <h3 className="text-lg font-semibold text-ink">{s.title}</h3>
           <p className="mt-2">{s.text}</p>
         </li>
       ))}
